@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="http://java.sun.com/jsf/facelets" template="/dataverse_template.xhtml">
+    <ui:param name="pageTitle" value="#{uardEmailTitle} — UaRD" />
+    <ui:param name="showDataverseHeader" value="#{false}" />
+    <ui:define name="meta_header">
+        <meta name="robots" content="noindex" />
+    </ui:define>
+    <ui:define name="body">
+
+        <section class="uard-registration" aria-labelledby="institution-registration-title">
+            <div class="uard-registration__inner">
+                <a class="uard-registration__back" href="#{request.contextPath}/">← #{uardEmailHome}</a>
+                <header class="uard-registration__header">
+                    <p class="uard-registration__eyebrow">#{uardEmailEyebrow}</p>
+                    <h1 id="institution-registration-title">#{uardEmailTitle}</h1>
+                    <p>#{uardEmailIntro}</p>
+                </header>
+                <div id="institutionRegistrationEmail" class="uard-registration__form" role="form" aria-labelledby="institution-registration-title" aria-describedby="institution-email-notice" data-subject="#{uardEmailSubject}" data-confirmed="#{uardEmailConfirmed}" data-opening="#{uardEmailOpening}" data-review="#{uardEmailReview}" data-unavailable="#{uardEmailUnavailable}" data-url-error="#{uardEmailUrlError}">
+                    <p id="institution-email-notice" class="uard-registration__required" role="note"><strong>#{uardEmailDeliveryNotice}</strong></p>
+                    <p id="institution-email-feedback" class="uard-registration__feedback" role="alert" hidden="hidden" tabindex="-1"></p>
+                    <p class="uard-registration__required">#{uardEmailAllRequired}</p>
+                    <fieldset>
+                        <legend>#{uardEmailInstitutionSection}</legend>
+                        <div class="uard-registration__fields">
+                            <div class="uard-registration__field">
+                                <label for="institution-nameUk">1. #{uardEmailNameUk}</label>
+                                <input id="institution-nameUk" name="nameUk" required="required" maxlength="255" lang="uk" autocomplete="organization" type="text" />
+                            </div>
+                            <div class="uard-registration__field">
+                                <label for="institution-nameEn">2. #{uardEmailNameEn}</label>
+                                <input id="institution-nameEn" name="nameEn" required="required" maxlength="255" lang="en" type="text" />
+                            </div>
+                            <div class="uard-registration__field">
+                                <label for="institution-institutionType">3. #{uardEmailInstitutionType}</label>
+                                <select id="institution-institutionType" name="institutionType" required="required">
+                                    <option value="" disabled="disabled" selected="selected">#{uardEmailSelectType}</option>
+                                    <option value="university">#{uardEmailUniversity}</option>
+                                    <option value="academy">#{uardEmailAcademy}</option>
+                                    <option value="institute">#{uardEmailInstitute}</option>
+                                    <option value="college">#{uardEmailCollege}</option>
+                                </select>
+                            </div>
+                            <div class="uard-registration__field">
+                                <label for="institution-ownership">4. #{uardEmailOwnership}</label>
+                                <select id="institution-ownership" name="ownership" required="required">
+                                    <option value="" disabled="disabled" selected="selected">#{uardEmailSelectOwnership}</option>
+                                    <option value="state">#{uardEmailState}</option>
+                                    <option value="municipal">#{uardEmailMunicipal}</option>
+                                    <option value="private">#{uardEmailPrivate}</option>
+                                </select>
+                            </div>
+                            <div class="uard-registration__field">
+                                <label for="institution-affiliation">5. #{uardEmailAffiliation}</label>
+                                <input id="institution-affiliation" name="affiliation" required="required" maxlength="255" aria-describedby="institution-affiliation-help" type="text" />
+                                <small id="institution-affiliation-help">#{uardEmailAffiliationHelp}</small>
+                            </div>
+                            <div class="uard-registration__field">
+                                <label for="institution-division">6. #{uardEmailDivision}</label>
+                                <input id="institution-division" name="division" required="required" maxlength="255" aria-describedby="institution-division-help" type="text" />
+                                <small id="institution-division-help">#{uardEmailDivisionHelp}</small>
+                            </div>
+                            <div class="uard-registration__field uard-registration__field--full">
+                                <label for="institution-website">7. #{uardEmailWebsite}</label>
+                                <input id="institution-website" name="website" required="required" maxlength="2048" type="url" placeholder="https://" autocomplete="url" />
+                            </div>
+                            <div class="uard-registration__field">
+                                <label for="institution-descriptionUk">8. #{uardEmailDescriptionUk}</label>
+                                <textarea id="institution-descriptionUk" name="descriptionUk" required="required" rows="5" maxlength="4000" lang="uk"></textarea>
+                            </div>
+                            <div class="uard-registration__field">
+                                <label for="institution-descriptionEn">9. #{uardEmailDescriptionEn}</label>
+                                <textarea id="institution-descriptionEn" name="descriptionEn" required="required" rows="5" maxlength="4000" lang="en"></textarea>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>#{uardEmailPersonSection}</legend>
+                        <div class="uard-registration__fields uard-registration__fields--names">
+                            <div class="uard-registration__field">
+                                <label for="institution-surname">10. #{uardEmailSurname}</label>
+                                <input id="institution-surname" name="surname" required="required" maxlength="255" autocomplete="family-name" type="text" />
+                            </div>
+                            <div class="uard-registration__field">
+                                <label for="institution-givenName">11. #{uardEmailGivenName}</label>
+                                <input id="institution-givenName" name="givenName" required="required" maxlength="255" autocomplete="given-name" type="text" />
+                            </div>
+                            <div class="uard-registration__field">
+                                <label for="institution-patronymic">12. #{uardEmailPatronymic}</label>
+                                <input id="institution-patronymic" name="patronymic" required="required" maxlength="255" autocomplete="additional-name" type="text" />
+                            </div>
+                        </div>
+                        <div class="uard-registration__fields">
+                            <div class="uard-registration__field uard-registration__field--full">
+                                <label for="institution-position">13. #{uardEmailPosition}</label>
+                                <input id="institution-position" name="position" required="required" maxlength="255" autocomplete="organization-title" type="text" />
+                            </div>
+                            <div class="uard-registration__field">
+                                <label for="institution-phone">14. #{uardEmailPhone}</label>
+                                <input id="institution-phone" name="phone" required="required" maxlength="255" type="tel" autocomplete="tel" />
+                            </div>
+                            <div class="uard-registration__field">
+                                <label for="institution-email">15. #{uardEmailEmail}</label>
+                                <input id="institution-email" name="email" required="required" maxlength="255" type="email" autocomplete="email" />
+                            </div>
+                            <div class="uard-registration__field uard-registration__field--full">
+                                <label for="institution-personDescription">16. #{uardEmailPersonDescription}</label>
+                                <textarea id="institution-personDescription" name="personDescription" required="required" rows="4" maxlength="4000" aria-describedby="institution-person-help"></textarea>
+                                <small id="institution-person-help">#{uardEmailPersonDescriptionHelp}</small>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>#{uardEmailLogoSection}</legend>
+                        <div class="uard-registration__upload uard-registration__field">
+                            <label for="institution-logo">17. #{uardEmailLogo}</label>
+                            <input id="institution-logo" name="logoUrl" required="required" type="url" maxlength="2048" placeholder="https://" aria-describedby="institution-logo-help" />
+                            <small id="institution-logo-help">#{uardEmailLogoHelp}</small>
+                        </div>
+                    </fieldset>
+                    <div class="uard-registration__consent">
+                        <input id="institution-consent" name="consent" required="required" type="checkbox" />
+                        <label for="institution-consent">#{uardEmailConsent}</label>
+                    </div>
+                    <div class="uard-registration__actions">
+                        <button class="uard-button" type="button" data-prepare-email="true" aria-describedby="institution-email-notice">#{uardEmailSubmit}</button>
+                        <a class="uard-registration__back" href="#{request.contextPath}/">#{uardEmailBack}</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <script defer="defer" src="#{request.contextPath}/resources/js/uard/institution-registration-email.js?v=dff951fe3c2f"></script>
+    </ui:define>
+</ui:composition>
