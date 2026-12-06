@@ -49,7 +49,30 @@ verification; no browser checks were run for these follow-ups. Task whitespace
 and deployment helper syntax checks passed. The later Git publication does not
 change the deployed payload or trigger another deployment.
 
-## Rollback
+## Ukrainian labels, 2026-12-06
+
+The requested labels are now `Стилі цитування`, `Переглянути стилі цитування`
+and `Оберіть стиль цитування`. Source changes affect only three keys in
+`customization/lang/Bundle_ua.properties`. On uard2, those exact keys were merged
+into the existing `/dv/langBundles/Bundle_uk.properties`, retaining its native
+`uk` locale and all other translations.
+
+Deployment completed at 22:37 Europe/Kyiv. Release/rollback directory:
+`/home/designer/uard-releases/citation-labels-20261206T203513Z/`.
+It contains the original and updated bundle, metadata, installation helper and
+receipt. The final bundle SHA-256 is
+`65e04067c3eec3856346910521e6687ea9feda114889d645860b417fc876d31a`.
+`payara_domain1.service` restarted to clear bundle caches. The version API
+returned 6.12 and the dataset HTML contained the new menu and dialog title.
+Other bundles, the stylesheet and the language setting retained their original
+hashes/values. No browser checks were performed, as requested.
+
+To roll back these labels, restore the release's `before-Bundle_uk.properties`
+to the original path with metadata from `before.json`, then restart the same
+Payara service. Merge only the three original values if later translations
+have changed. No WAR or database restore is needed.
+
+## CSS rollback
 
 The latest release's `before-custom-stylesheet.css` restores the fixed-width
 version. The second release's backup restores the first version;
