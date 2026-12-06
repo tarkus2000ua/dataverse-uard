@@ -1,4 +1,74 @@
 /* UaRD branding: existing JSF navbar and custom homepage. */
+/* UaRD CSL citation dialog: constrain the native dialog and wrap its output. */
+#datasetForm\:cslCitation.ui-dialog {
+    width: 90vw !important;
+    min-width: 0;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 32px);
+    box-sizing: border-box;
+}
+#datasetForm\:cslCitation .ui-dialog-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+#datasetForm\:cslCitation .ui-dialog-title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+#datasetForm\:cslCitation .ui-dialog-titlebar-close {
+    flex: 0 0 auto;
+    margin: 0;
+}
+#datasetForm\:cslCitation .ui-dialog-content {
+    max-height: calc(100vh - 144px);
+    overflow-y: auto;
+}
+#datasetForm\:cslCitation #datasetForm\:cslOutput,
+#datasetForm\:cslCitation .csl-bib-body {
+    display: block;
+}
+#datasetForm\:cslCitation .csl-entry {
+    display: block;
+    box-sizing: border-box;
+    max-width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    border: 1px solid #757575;
+    border-radius: 5px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+#datasetForm\:cslCitation #datasetForm\:select_CSL_Style {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+#datasetForm\:select_CSL_Style_panel {
+    /* Follow the dialog's viewport width, including its 32px content inset. */
+    width: calc(90vw - 32px) !important;
+    min-width: 0 !important;
+    max-width: calc(100vw - 64px);
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+#datasetForm\:select_CSL_Style_panel .ui-selectonemenu-filter-container {
+    display: block;
+    max-width: 100%;
+}
+#datasetForm\:select_CSL_Style_panel .ui-selectonemenu-filter {
+    width: 100%;
+    box-sizing: border-box;
+}
+#datasetForm\:select_CSL_Style_panel .ui-selectonemenu-item {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
 /* Hide the optional title-prefix helper in the dataset form. */
 #datasetForm #replicationDataButton { display: none; }
 
