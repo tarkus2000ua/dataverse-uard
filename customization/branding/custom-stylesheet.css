@@ -64,7 +64,8 @@
     width: 100%;
     box-sizing: border-box;
 }
-#datasetForm\:select_CSL_Style_panel .ui-selectonemenu-item {
+#datasetForm\:select_CSL_Style_panel .ui-selectonemenu-item,
+#datasetForm\:select_CSL_Style_panel .ui-selectonemenu-item-group {
     white-space: normal;
     overflow-wrap: anywhere;
 }

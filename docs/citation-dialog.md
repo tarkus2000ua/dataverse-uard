@@ -72,6 +72,63 @@ to the original path with metadata from `before.json`, then restart the same
 Payara service. Merge only the three original values if later translations
 have changed. No WAR or database restore is needed.
 
+## Common styles and default
+
+The local Compose override sets `DATAVERSE_CSL_COMMON_STYLES`, the environment
+form of the native `dataverse.csl.common-styles` setting, to this ordered list:
+
+```text
+apa,chicago-author-date,ieee,harvard-cite-them-right,vancouver,modern-language-association,nature,iso690-author-date-en
+```
+
+`CSLUtil.getDefaultStyle()` selects the first entry, so APA is the default.
+The same list forms the first group in the given order. The remaining independent
+styles appear alphabetically in the second group, without duplicates from the
+first. The Ukrainian group labels are `Основні` and
+`Ви можете обрати також будь-який стиль цитування з переліку нижче`.
+Group headings wrap within the popup, including on narrow screens.
+No Java or XHTML changes are required.
+
+All eight identifiers were verified in the locally installed `styles-24.3.jar`.
+It contains 2595 independent styles; Dataverse excludes `dependent/` styles.
+Do not advertise a fixed count of 10,000 selectable styles for this build.
+
+The Compose environment change takes effect when the development application
+container is next created with the override. A simple browser refresh or FRD
+does not update its environment. Existing local containers have not been
+recreated for this change. On a Payara installation, set the JVM option
+`-Ddataverse.csl.common-styles=` followed by the same comma-separated list,
+retaining other options, and restart Payara to clear cached CSL groups/defaults.
+Update only the two corresponding locale keys in the server's existing Ukrainian
+bundle.
+
+### Deployed to uard2, 2026-12-07
+
+Deployment completed at 08:39 Europe/Kyiv. Release/rollback directory:
+`/home/designer/uard-releases/citation-common-styles-20261207T063600Z/`.
+The deployed source was prepared on `codex/citation-common-styles` before its
+Git publication. Publishing this source does not trigger another deployment.
+
+The release changed only three existing server files: the `server-config`
+JVM options in `domain.xml`, two Ukrainian keys in
+`/dv/langBundles/Bundle_uk.properties`, and the group-heading wrapping selector
+in `/dv/design/custom-stylesheet.css`. The native locale, other translations,
+branding files, file ownership/modes and other JVM options were preserved.
+The existing Payara service was stopped before editing its configuration and
+started afterward. No WAR, application classes or database changes were made.
+
+After startup, the version API reported 6.12. An anonymous native JSF AJAX request
+loaded the citation dialog and confirmed APA selected by default, all eight
+common styles in the requested order, both Ukrainian group labels and 2595
+unique selectable styles. No browser tests were performed.
+
+The private release contains before/after files, metadata, the deployment helper,
+the AJAX response and `installed.json`. For rollback, stop
+`payara_domain1.service`, restore its three `before-*` files with metadata from
+`before.json`, and start the same service. If later settings/styles/translations
+have changed, revert only this JVM option, the two keys and the CSS selector
+instead of overwriting later changes. No database rollback is required.
+
 ## CSS rollback
 
 The latest release's `before-custom-stylesheet.css` restores the fixed-width
