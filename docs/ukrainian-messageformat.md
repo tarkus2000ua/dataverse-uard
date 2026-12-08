@@ -38,3 +38,30 @@ replacement. Restart the existing `payara_domain1.service` after the atomic
 bundle installation to clear its resource-bundle cache. Retain the original
 bundle with its owner/mode and an audit of the language directory for rollback.
 Restore that one file and restart the same service if rollback is required.
+
+## Confirmed deployment to uard2
+
+Deployed 2026-12-08 and verified at 15:23 Europe/Kyiv. Source commit:
+`851a1af325b77f0a0dcb3bfbde936e37be00e7d1`.
+
+Release and rollback files are retained at:
+`/home/designer/uard-releases/uk-messageformat-20261208T132119Z/`.
+The directory contains `before-langBundles.tar`, the original
+`Bundle_uk.before.properties`, the reviewed manifest and updated bundle,
+the Java check, installation/verification scripts, and `before.json`,
+`installed.json` and `verified.json` audit records.
+
+Only `/dv/langBundles/Bundle_uk.properties` was atomically replaced, using
+administrative access to its protected directory and retaining its original
+owner/group/mode (`designer:designer`, `0644`). All 54 reviewed entries were
+merged without conflicts. The installed SHA-256 is
+`852adb6fcdf22c9673182707720611b5bbc00dee8fd611e9cbbbc07944aa3469`.
+All other 64 language files match their pre-installation content and metadata.
+
+After restarting `payara_domain1.service`, the Java check passed against the
+installed file: 52 apostrophe templates, six greetings, 3,044 keys. The five
+local bundle-update tests passed. Both loopback and public version APIs return
+Dataverse 6.12; the homepage, login and `/search/advanced.xhtml` return HTTP 200
+locally and through public HTTPS. No real SMTP message was sent.
+
+No WAR, Java/XHTML code, database or locale settings were deployed by this change.
