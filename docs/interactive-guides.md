@@ -2,7 +2,7 @@
 
 Target: Dataverse 6.12. Updated 2026-12-14.
 
-The existing native **User Guide / Довідник користувача** header dropdown
+The existing native **Help / Допомога** header dropdown
 contains its written and video guide links followed by:
 
 | Ukrainian label | English UI label | Destination |
@@ -71,3 +71,27 @@ target; no development container or database was recreated.
 Rollback: stop `payara_domain1.service`, restore the four original files from
 `before-changes.tar` with their recorded ownership/modes, then start the same
 service and recheck the version/menu. No database or Apache restore is needed.
+
+
+## Help caption follow-up (2026-12-14)
+
+The dropdown caption is now **Допомога** in Ukrainian and **Help** in English,
+using the new `org.header.guides.help` key. The generic `header.guides.user`
+entry is retained. All four destinations, the menu ID and dropdown behavior
+are unchanged.
+
+Applied to UaRD2 with a narrow merge of the header and one new key in each
+of the packaged English and external English/Ukrainian bundles. The service
+`payara_domain1.service` restarted successfully. Audit: 2126 files checked,
+exactly four planned files changed with ownership/modes retained.
+
+Release and rollback: `/home/designer/uard-releases/help-menu-20261214.iv0dWA/`.
+Maintained WAR: `dataverse-help-menu-after.war`.
+SHA-256: `64f2e3917448f49363c5c5b6255ed07fb2bae93735c373afda15a55eaf956ea0`.
+Restore the four files from this release's `before-changes.tar` and restart
+the same service to roll back. No database/Apache change is involved.
+
+XHTML parsing, a one-expression-only header diff, public HTTPS and the native
+Ukrainian -> English -> Ukrainian menu caption check passed. Local FRD was
+not run for the same shared-container/worktree reason documented above.
+This follow-up remains a local commit on the retained task branch, without push.

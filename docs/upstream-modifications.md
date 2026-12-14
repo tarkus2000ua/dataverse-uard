@@ -12,6 +12,15 @@ without ISNI. The Ukrainian external citation bundle has the same wording change
 Preserve this tooltip when updating citation bundles; identifier choices and
 metadata schema remain unchanged.
 
+## Help menu label (2026-12-14)
+
+The native guides dropdown now uses `org.header.guides.help`: **Help** in
+English and **Допомога** in Ukrainian. The existing `header.guides.user` key
+is retained for other references. Only the dropdown caption changes; its ID,
+four links and native Bootstrap/JSF behavior are retained. Merge the new key
+into the packaged English and external English/Ukrainian bundles together
+with the one header expression change. See [interactive guides](interactive-guides.md).
+
 ## Interactive curator and researcher guide links (2026-12-14)
 
 `dataverse_header.xhtml` adds two items to the existing native User Guide

@@ -334,3 +334,8 @@ The user requested a local task commit only: do not push or delete the task bran
 The UaRD2 deployment and browser UK -> EN -> UK checks passed. The remote audit
 confirmed exactly four changed files out of 2,126 checked; rollback files and the
 updated maintained WAR are recorded in `docs/interactive-guides.md`.
+
+The guides dropdown caption is now Help / Допомога via `org.header.guides.help`.
+The rename was deployed to UaRD2 and recorded as a separate local task commit;
+the four guide links and the retained branch remain unchanged. See the follow-up
+deployment/rollback entry in `docs/interactive-guides.md`.
