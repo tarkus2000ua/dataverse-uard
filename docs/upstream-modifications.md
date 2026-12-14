@@ -35,6 +35,16 @@ selects the original filename for Ukrainian (including legacy `ua`) and the
 language and `org.videoGuides.audioLanguage` label follow that selection.
 No version query parameters are added. See [video guides](video-guides.md) for
 the file map, cropping builder, narration preparation and deployment history.
+The December 3 revision adds a fourth bilingual guide for required dataset
+fields, upload, draft saving and publication, using the existing player.
+Its two narrated MP4s and poster use the same 16:9 crop; both editorial fragments
+and the wrapper metadata include dataset creation. The page labels the synthetic
+narration. Keep these three page files and three new media assets together.
+The December 14 replacement keeps the fourth guide's filenames and anchor,
+and updates its two editorial entries to publication in an institution's
+collection (3:05). The recording ends with submission for curator review;
+both narration scripts describe that state accurately. Replace the two MP4s,
+poster and both editorial fragments together, preserving all other guides.
 Local development uses FRD; remote deployment records identify the installed
 artifact and preserved server-specific files.
 

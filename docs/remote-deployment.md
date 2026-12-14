@@ -930,3 +930,96 @@ from `before-changes.tar` into their recorded application/language locations,
 remove only the three English MP4s added by this release, then start the service.
 Use `before.json` and `prepared.json` for exact paths, ownership and modes.
 No database, settings, header or stylesheet restore is required.
+## Fourth video guide on uard2 (2026-12-03)
+
+The dataset-creation guide was deployed on December 3 at 09:33 UTC (11:33
+Europe/Kyiv). It is guide 04 at
+https://uard2.dntb.gov.ua/video-guides.xhtml#dataset-creation.
+The existing native locale selects Ukrainian `dataset-creation.mp4` or English
+`dataset-creation-en.mp4`; both use the new `dataset-creation.jpg` poster.
+The 1056×594 (16:9) recordings retain all 6,439 frames, run 214.633 seconds and
+include calm AI-generated narration. No media URL version parameters were added.
+
+Release and rollback directory:
+`/home/designer/uard-releases/dataset-video-guide-20261203T092950Z/`.
+Source work was prepared on `codex/dataset-video-guide`, based on `73b588f422`,
+before its later integration into `custom/6.12`. Application deployment preceded
+Git publication.
+
+Only six application resources were installed: `video-guides.xhtml`,
+`uard/content/video-guides.{uk,en}.xhtml` and the three new media files under
+`resources/videos/uard/`. Existing page hashes were checked before replacement.
+The release contains `before-changes.tar`, `before.json`, the payload and checksum
+plan, installation/runtime helpers, `prepared.json`, `installed.json`, and public
+HTTPS/media/locale check records. Its maintained application artifact is
+`dataverse-dataset-video-guide-after.war`, SHA-256:
+`1a8b33602922129a8dafd830aecc1b70d3cf6f0cb0c5429d419b8b3c5cfbdd96`.
+Use that WAR with the installation's unchanged external bundles and stylesheet.
+
+The existing `payara_domain1.service` restarted successfully. The preservation
+audit checked all 2,056 application files, 65 language files and the configured
+stylesheet, with only the planned six resources changed. Owners and modes were
+retained. The version API reports 6.12. Anonymous native English → Ukrainian
+round trips passed at the origin and public HTTPS endpoint, selecting all four
+matching narration versions. Public HTTPS returned 200 for the page and poster
+and 206/video/mp4 for both new video byte ranges, matching approved content and
+lengths. Cloudflare returned MISS for all three new assets; no purge was needed.
+Local FRD, a six-resource runtime overlay and native locale/media checks passed.
+
+For rollback, stop the same Payara service, restore the three existing page files
+from `before-changes.tar` into the application, remove only `dataset-creation.mp4`,
+`dataset-creation-en.mp4` and `dataset-creation.jpg`, and start the service. Use
+`before.json` and `prepared.json` for exact paths, ownership and modes.
+No database, settings, menu, bundle or stylesheet restore is required.
+
+## Fourth video replacement on uard2 (2026-12-14)
+
+The replacement recording, «Публікація набору даних в колекції ЗВО (3 хв.)»,
+replaced guide 04 on December 14 at 14:33 UTC (16:33 Europe/Kyiv). Public page:
+https://uard2.dntb.gov.ua/video-guides.xhtml#dataset-creation.
+The workflow ends with submission for curator review. Both Ukrainian and English
+narrations describe that state. Both files preserve 5,562 frames at 30 fps
+(185.4 seconds), cropped to 1056×594 (16:9); the page displays 3:05.
+
+Release and rollback directory:
+`/home/designer/uard-releases/dataset-video-replacement-20261214T142941Z/`.
+The deployed source was prepared on `codex/dataset-video-guide` before its
+later integration into `custom/6.12`.
+
+Only five existing application files were replaced:
+`uard/content/video-guides.{uk,en}.xhtml`,
+`resources/videos/uard/dataset-creation.mp4`,
+`resources/videos/uard/dataset-creation-en.mp4`, and
+`resources/videos/uard/dataset-creation.jpg`.
+Original hashes were checked before installation. Existing language selection,
+media URLs, menu, wrapper, component, bundles and stylesheet were retained.
+No version query parameters were added.
+
+The release retains the old five files in `before-changes.tar`, the payload and
+checksum plan, `before.json`, `prepared.json`, `installed.json`, deployment
+helpers and public checks. The maintained application artifact is
+`dataverse-dataset-video-replacement-after.war`, SHA-256:
+`da3decbba0e7c0aaf3c40bbe8887d6f600b09a9f755572853e779b66be388d91`.
+Use it with the installation's unchanged external bundles and stylesheet.
+The WAR was built from the live application, preserving subsequent remote work.
+
+The existing `payara_domain1.service` restarted successfully. The audit checked
+2,060 application files, 65 language files and the stylesheet; only the five
+planned files changed, preserving owners and modes. The version API reports
+6.12. Local FRD, the guide-resource overlay, byte ranges and native locale
+switching passed. Both videos fully decode, retain the cropped compressed-video
+stream unchanged, and preserve every original speech sample. Fixed gain only
+was applied, without fades, dynamic normalization, pitch shifts or time stretching.
+
+Public HTTPS returned the replacement title and duration; native English and
+Ukrainian selected the expected MP4s. Both video URLs returned 206/video/mp4
+with the new content and expected sizes (Cloudflare MISS). The origin poster
+matches the new 65,736-byte source. The public poster was still a Cloudflare HIT
+with the old 60,311-byte image: `max-age=14400`, age 6,606 seconds at 14:34 UTC.
+That preview needs normal expiry or an authorized Cloudflare purge. No purge
+or URL workaround was performed. The new video/audio files are already public.
+
+To roll back, stop the same service, restore all five files from
+`before-changes.tar` to their recorded paths with the ownership and modes in
+`before.json`, then start the service and repeat the version/media checks.
+No database, settings, menu, bundle or stylesheet restore is required.

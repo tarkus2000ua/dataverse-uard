@@ -1,0 +1,95 @@
+{
+  "language": "uk",
+  "model": "gpt-4o-mini-tts",
+  "voice": "marin",
+  "speed": 0.96,
+  "synthetic_voice": true,
+  "instructions": "Speak only the supplied Ukrainian narration, in natural native Ukrainian. Use a calm adult female instructional voice, a comfortable low-to-middle register, a narrow pitch range, gentle articulation and a stable, unhurried pace. Keep the same pitch baseline, loudness and speaking rate throughout the entire recording, including across paragraph boundaries. Aim for approximately 110 to 120 Ukrainian words per minute. Do not speed up toward the ends of sentences. Avoid sing-song intonation, dramatic emphasis, excited or promotional delivery, whispering, and abrupt pitch rises. Use restrained, smooth sentence endings. Separate each paragraph with a distinct quiet pause of about one second, while retaining exactly the same voice and cadence. Pronounce Оркід as a single Ukrainian word. Read the text exactly as written without introductions, commentary, headings or background sounds.",
+  "source_guide": "customization/guide/dataset-management.html#submit-for-review",
+  "source_guides": [
+    "customization/guide/dataset-management.html#adding-a-new-dataset",
+    "customization/guide/dataset-management.html#submit-for-review"
+  ],
+  "source_recording": "C:/Users/AndriiMoskalenko/Downloads/4. Публікація набору даних в колекції ЗВО (3 хв.).mp4",
+  "video": "src/main/webapp/resources/videos/uard/dataset-creation.mp4",
+  "crop": "1056:594:112:110",
+  "cues": [
+    {
+      "start": 0.2,
+      "end": 5.8,
+      "text": "Після входу відкрийте колекцію свого закладу або установи."
+    },
+    {
+      "start": 6.2,
+      "end": 13.5,
+      "text": "Натисніть «Додати дані» та виберіть «Новий набір даних»."
+    },
+    {
+      "start": 14,
+      "end": 25,
+      "text": "Перевірте батьківську колекцію, вкажіть назву набору та перевірте дані автора."
+    },
+    {
+      "start": 25.5,
+      "end": 39.5,
+      "text": "Перевірте контактну адресу. У полі «Опис» коротко поясніть зміст і призначення даних."
+    },
+    {
+      "start": 40,
+      "end": 49.8,
+      "text": "У полі «Тема» виберіть відповідні предметні категорії."
+    },
+    {
+      "start": 50.3,
+      "end": 60.8,
+      "text": "Заповніть обов’язкове поле «Кластер». Можна вибрати кілька значень, що відповідають дослідженню."
+    },
+    {
+      "start": 61.2,
+      "end": 70.5,
+      "text": "Оберіть одну або кілька галузей знань. Перевірте всі поля, позначені зірочкою."
+    },
+    {
+      "start": 71,
+      "end": 86,
+      "text": "Натисніть «Виберіть файли для додавання». Знайдіть і виберіть матеріали на своєму комп’ютері."
+    },
+    {
+      "start": 89,
+      "end": 108,
+      "text": "Дочекайтеся завершення завантаження. Перевірте список файлів, їхні назви та, за потреби, додайте описи."
+    },
+    {
+      "start": 112,
+      "end": 122,
+      "text": "Натисніть «Зберегти набір даних». Відкриється сторінка створеної чернетки."
+    },
+    {
+      "start": 124,
+      "end": 134,
+      "text": "Щоб передати матеріали куратору, натисніть «Надіслати на розгляд» та підтвердьте дію."
+    },
+    {
+      "start": 140,
+      "end": 150.5,
+      "text": "На електронну адресу надходить лист про створення набору з посиланням на його сторінку."
+    },
+    {
+      "start": 151,
+      "end": 159.5,
+      "text": "Статус «В процесі розгляду» означає, що набір передано куратору."
+    },
+    {
+      "start": 160,
+      "end": 175,
+      "text": "Повідомлення також доступні в меню профілю, у розділі «Сповіщення». Тут можна перейти до потрібного набору даних."
+    },
+    {
+      "start": 176,
+      "end": 185.3,
+      "text": "Після розгляду куратор зможе опублікувати набір або повернути його на доопрацювання."
+    }
+  ],
+  "video_frame_count": 5562,
+  "video_frame_rate": 30
+}

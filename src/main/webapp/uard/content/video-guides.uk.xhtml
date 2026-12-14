@@ -5,7 +5,8 @@
     <div class="uard-about__hero">
         <div class="uard-about__inner">
             <h1 id="video-guides-title">Відеоінструкції</h1>
-            <p class="uard-video-guides__intro">Короткі відео, які допоможуть розпочати роботу з UaRD: створити обліковий запис, змінити свої дані та підтвердити електронну адресу.</p>
+            <p class="uard-video-guides__intro">Короткі відео, які допоможуть розпочати роботу з UaRD: створити обліковий запис, змінити свої дані, підтвердити електронну адресу та створити набір даних.</p>
+            <p class="uard-video-guides__meta">Озвучення створено за допомогою ШІ.</p>
         </div>
     </div>
     <div class="uard-about__inner uard-about__layout">
@@ -32,6 +33,14 @@
             <ui:param name="videoDescription" value="Як підтвердити адресу електронної пошти, зазначену в обліковому записі." />
             <ui:param name="videoDuration" value="0:53" />
             <ui:param name="videoDurationIso" value="PT53S" />
+        </ui:include>
+        <ui:include src="/uard/components/video-guide.xhtml">
+            <ui:param name="videoSlug" value="dataset-creation" />
+            <ui:param name="videoNumber" value="04" />
+            <ui:param name="videoTitle" value="Публікація набору даних у колекції ЗВО" />
+            <ui:param name="videoDescription" value="Як створити набір у колекції свого закладу, завантажити файли та надіслати матеріали куратору на розгляд перед публікацією." />
+            <ui:param name="videoDuration" value="3:05" />
+            <ui:param name="videoDurationIso" value="PT3M5S" />
         </ui:include>
         <p class="uard-about__back"><a href="#{request.contextPath}/">&#8592; #{bundle['org.videoGuides.backHome']}</a></p>
     </div>
