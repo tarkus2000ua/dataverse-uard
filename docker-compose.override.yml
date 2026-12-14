@@ -5,6 +5,7 @@ services:
 
     environment:
       JAVA_TOOL_OPTIONS: "-Ddataverse.lang.directory=/var/www/dataverse/lang"
+      DATAVERSE_CSL_COMMON_STYLES: "apa,chicago-author-date,ieee,harvard-cite-them-right,vancouver,modern-language-association,nature,iso690-author-date-en"
 
     volumes:
       - ./customization/branding:/var/www/dataverse/branding

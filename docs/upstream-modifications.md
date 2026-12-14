@@ -4,6 +4,14 @@ This file records intentional changes to Dataverse 6.12 source and their upgrade
 review points. Branding HTML/CSS, translations and assets under `customization/`
 are maintained separately.
 
+## Author identifier tooltip (2026-12-07)
+
+`src/main/java/propertyFiles/citation.properties` changes only
+`datasetfieldtype.authorIdentifierScheme.description`: the example is ORCID
+without ISNI. The Ukrainian external citation bundle has the same wording change.
+Preserve this tooltip when updating citation bundles; identifier choices and
+metadata schema remain unchanged.
+
 ## Video guides page (2026-11-19)
 
 The added `video-guides.xhtml` wrapper uses the existing native Dataverse template,
