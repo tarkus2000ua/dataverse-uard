@@ -344,3 +344,14 @@ The curator role PDF is now linked from Help and before the standalone curator
 workflow, explicitly marked as a discussion draft. The unchanged original and
 idempotent HTML patcher are versioned; see `docs/interactive-guides.md` for
 deployment/rollback and byte-identity verification. Retain the draft status.
+
+
+## Documents catalog in the footer
+
+The native bilingual `/documents.xhtml` page groups all eight public reference
+materials by researcher/curator/shared use. The Documents footer entry is now a
+link. The curator role PDF retains its discussion-draft status; the static PNG
+diagram is now hosted beside the existing curator guide. UaRD2 deployment,
+preservation audit and UK/EN/mobile/footer-navigation checks passed; see
+`docs/reference-materials.md`. Work continues on the retained local
+`codex/interactive-guide-menu` branch without push.

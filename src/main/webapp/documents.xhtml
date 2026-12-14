@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="http://java.sun.com/jsf/facelets" template="/dataverse_template.xhtml">
+    <ui:param name="pageTitle" value="#{dataverseSession.localeCode eq 'en' ? 'Documents and guides — UaRD' : 'Документи та інструкції — UaRD'}" />
+    <ui:param name="showDataverseHeader" value="#{false}" />
+    <ui:define name="meta_header">
+        <meta name="description" content="#{dataverseSession.localeCode eq 'en' ? 'UaRD researcher and curator instructions, printable checklists, reference documentation and video guides.' : 'Інструкції дослідника й куратора UaRD, пам’ятки для друку, довідник і відеоінструкції.'}" />
+        <link rel="stylesheet" href="#{request.contextPath}/resources/css/uard/documents.css" />
+    </ui:define>
+    <ui:define name="body">
+        <ui:include src="#{dataverseSession.localeCode eq 'en' ? '/uard/content/documents.en.xhtml' : '/uard/content/documents.uk.xhtml'}" />
+    </ui:define>
+</ui:composition>

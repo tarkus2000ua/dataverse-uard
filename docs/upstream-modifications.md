@@ -12,6 +12,15 @@ without ISNI. The Ukrainian external citation bundle has the same wording change
 Preserve this tooltip when updating citation bundles; identifier choices and
 metadata schema remain unchanged.
 
+## Documents catalog and footer link
+
+`documents.xhtml` is a new native Facelets wrapper with bilingual catalog
+fragments and scoped `resources/css/uard/documents.css`. It retains the existing
+Dataverse shell; no upstream template/authentication/locale behavior is replaced.
+The Documents entry is activated through the supported footer source manifest,
+not an edit of `dataverse_footer.xhtml`. Preserve the page, CSS and generated
+footer link together. See [reference materials](reference-materials.md).
+
 ## Curator role discussion draft link
 
 The Help dropdown adds a Ukrainian PDF link after the interactive curator guide,

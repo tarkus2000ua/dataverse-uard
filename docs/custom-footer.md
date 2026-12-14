@@ -119,3 +119,12 @@ policies in either UI language, using the native shell and article styles. The
 existing compact muted footer link rules apply unchanged. Deploy its fragment,
 wrapper and hierarchical-numbering CSS before publishing the generated footer.
 See [policies-page.md](policies-page.md).
+
+
+## Documents and reference catalog
+
+`links.json` activates the Documents / Документи entry at `/documents.xhtml`.
+The bilingual native catalog groups eight materials for researchers, curators
+and all users. Rebuild/check the footer using the existing builder; merge only
+the Documents anchor into remote server-specific footer fragments. See
+[catalog, validation and deployment](reference-materials.md).
