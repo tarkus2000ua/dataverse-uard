@@ -95,3 +95,48 @@ XHTML parsing, a one-expression-only header diff, public HTTPS and the native
 Ukrainian -> English -> Ukrainian menu caption check passed. Local FRD was
 not run for the same shared-container/worktree reason documented above.
 This follow-up remains a local commit on the retained task branch, without push.
+
+
+## Curator role discussion draft
+
+The original 30-page PDF dated 12 December 2026 is published without editing at
+`/curator-guide/uard-curator-role-draft-20261212.pdf`. Its Ukrainian link title
+is **Роль та обов’язки куратора**, with a separate visible status
+**Проєкт для обговорення** in both requested locations:
+
+- Help dropdown, immediately after the interactive curator guide;
+- the interactive curator page, before its workflow diagram.
+
+English UI uses Curator role and responsibilities / Draft for discussion;
+the PDF remains Ukrainian with `hreflang="uk"`. The draft label must remain
+until a clean, approved document is supplied. Its editorial comments and
+placeholders have deliberately not been changed or interpreted as site policy.
+
+Versioned original: `customization/curator-guide/uard-curator-role-draft-20261212.pdf`.
+SHA-256: `a41324d200fbb3d2c07f510a419c35d1eb45e007a0677d91546e81d1a340cfd9`.
+To add the standalone link reproducibly without replacing the rest of that page:
+
+```bash
+python3 scripts/customization/add-curator-role-document.py /path/to/curator-guide/index.html
+```
+
+This patcher is idempotent; it inserts the discussion-draft link before `<main>`.
+It does not modify the seven checks, steps, interactivity or A4 PDF. Deploy the
+original document beside the standalone HTML using the filename above.
+
+UaRD2 release/rollback: `/home/designer/uard-releases/curator-role-draft.dlhnOk/`.
+The existing Payara service restarted and Dataverse reports 6.12. Audit:
+2127 files checked, exactly six planned changes (header, three bundles,
+standalone HTML and the added PDF). Existing file ownership/modes were retained.
+The maintained WAR is `dataverse-curator-role-draft-after.war` with SHA-256
+`1462fdd767182f13933a74e6e7e26d3ab5c28c9298c450ba61e543af606793ea`. The standalone updated HTML and PDF are companion files
+in this release, served by the existing Apache alias; they are not inside the WAR.
+
+Verified: XML/whitespace checks, patcher idempotence, original PDF byte identity,
+public HTTPS links and PDF download, and visible draft labels in both locations.
+Local FRD was not run for the shared-container/worktree reason recorded above.
+
+Rollback: stop Payara, restore the five existing files from `before-changes.tar`,
+remove only the PDF added by this release, then start the same service. The release
+helper guards that removal by its expected hash. No database/Apache change is needed.
+Source remains a local commit on the retained branch; no push is authorized.

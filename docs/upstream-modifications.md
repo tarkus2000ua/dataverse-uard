@@ -12,6 +12,15 @@ without ISNI. The Ukrainian external citation bundle has the same wording change
 Preserve this tooltip when updating citation bundles; identifier choices and
 metadata schema remain unchanged.
 
+## Curator role discussion draft link
+
+The Help dropdown adds a Ukrainian PDF link after the interactive curator guide,
+using `org.header.guides.curatorRole` and a separate visible `org.header.guides.draft`
+status label. Preserve the status and `hreflang="uk"`: this document is a discussion
+draft, not an approved policy. The existing four guide destinations are otherwise
+unchanged. See `docs/interactive-guides.md` for the standalone page insertion,
+versioned PDF source and deployment record.
+
 ## Help menu label (2026-12-14)
 
 The native guides dropdown now uses `org.header.guides.help`: **Help** in

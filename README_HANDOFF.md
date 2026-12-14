@@ -339,3 +339,8 @@ The guides dropdown caption is now Help / Допомога via `org.header.guide
 The rename was deployed to UaRD2 and recorded as a separate local task commit;
 the four guide links and the retained branch remain unchanged. See the follow-up
 deployment/rollback entry in `docs/interactive-guides.md`.
+
+The curator role PDF is now linked from Help and before the standalone curator
+workflow, explicitly marked as a discussion draft. The unchanged original and
+idempotent HTML patcher are versioned; see `docs/interactive-guides.md` for
+deployment/rollback and byte-identity verification. Retain the draft status.
