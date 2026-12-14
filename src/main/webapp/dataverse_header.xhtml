@@ -90,6 +90,16 @@
                                         <h:outputText value="#{bundle['org.header.guides.videos']}"/>
                                     </a>
                                 </li>
+                                <li>
+                                    <a href="#{request.contextPath}/curator-guide/" target="_blank" rel="noopener" hreflang="uk">
+                                        <h:outputText value="#{bundle['org.header.guides.curator']}"/>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#{request.contextPath}/researcher-guide/" target="_blank" rel="noopener" hreflang="uk">
+                                        <h:outputText value="#{bundle['org.header.guides.researcher']}"/>
+                                    </a>
+                                </li>
                             </ul>
                         </li>
                         <li jsf:rendered="#{!empty settingsWrapper.get(':NavbarSupportUrl')}">

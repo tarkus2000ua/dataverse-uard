@@ -12,6 +12,23 @@ without ISNI. The Ukrainian external citation bundle has the same wording change
 Preserve this tooltip when updating citation bundles; identifier choices and
 metadata schema remain unchanged.
 
+## Interactive curator and researcher guide links (2026-12-14)
+
+`dataverse_header.xhtml` adds two items to the existing native User Guide
+dropdown: `/curator-guide/` and `/researcher-guide/`. Both are ordinary anchors
+using the current context path, open in a new tab with `rel="noopener"`, and
+declare `hreflang="uk"` because the destination guides are Ukrainian.
+
+`org.header.guides.curator` and `org.header.guides.researcher` are maintained
+in the packaged English fallback and the external English/Ukrainian bundles.
+The existing written-guide expression, video link, dropdown behavior,
+authentication, permissions and locale actions are retained.
+
+The standalone guide pages are hosted separately by Apache on UaRD2; adding
+these menu links does not package their HTML/PDF into Dataverse. Future
+environments must provide the same routes. Upgrade and deployment details:
+[interactive guides](interactive-guides.md).
+
 ## Video guides page (2026-11-19)
 
 The added `video-guides.xhtml` wrapper uses the existing native Dataverse template,

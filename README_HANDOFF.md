@@ -320,3 +320,17 @@ The feature was deployed to uard2 on November 19 at 13:34 Europe/Kyiv, preservin
 the server's `uk` locale, existing guide bindings, translations and stylesheet.
 The exact release, WAR checksum, backups, checks and rollback are recorded in
 [video guides](docs/video-guides.md) and [remote deployment](docs/remote-deployment.md#confirmed-uard2-video-guides-deployment-2026-11-19).
+
+
+## Interactive guide menu links (2026-12-14)
+
+The native User Guide dropdown also links to the Ukrainian interactive curator
+and researcher guides at `/curator-guide/` and `/researcher-guide/`.
+These routes are served separately by Apache on UaRD2. Preserve the two new
+`org.header.guides.*` labels in the packaged and external bundles.
+See [implementation, verification and deployment](docs/interactive-guides.md).
+The user requested a local task commit only: do not push or delete the task branch.
+
+The UaRD2 deployment and browser UK -> EN -> UK checks passed. The remote audit
+confirmed exactly four changed files out of 2,126 checked; rollback files and the
+updated maintained WAR are recorded in `docs/interactive-guides.md`.
