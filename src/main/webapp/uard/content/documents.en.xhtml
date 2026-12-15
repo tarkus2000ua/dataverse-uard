@@ -1,13 +1,192 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="http://java.sun.com/jsf/facelets">
-<article class="uard-documents" lang="en" aria-labelledby="documents-title">
-<div class="uard-documents__crumb"><a href="#{request.contextPath}/">Home</a><span aria-hidden="true">/</span>Documents and guides</div>
-<h1 id="documents-title">Documents and guides</h1><p class="uard-documents__intro">Choose materials for working with research data: step-by-step instructions, a quick checklist or detailed reference documentation.</p>
-<div class="uard-documents__roles">
-<section class="uard-documents__card" aria-labelledby="documents-researcher"><h2 id="documents-researcher">For researchers</h2><p class="uard-documents__summary">Prepare data, create a draft, submit it to a curator and address review comments.</p><ul class="uard-documents__links"><li><a class="uard-documents__link uard-documents__primary" href="#{request.contextPath}/researcher-guide/" target="_blank" rel="noopener" hreflang="uk">Researcher instructions</a><span class="uard-documents__format">Interactive workflow · Ukrainian</span></li><li><a class="uard-documents__link" href="#{request.contextPath}/researcher-guide/uard-researcher-a4.pdf" target="_blank" rel="noopener" hreflang="uk">Researcher checklist</a><span class="uard-documents__format">PDF · 1 A4 page · Ukrainian</span></li></ul></section>
-<section class="uard-documents__card" aria-labelledby="documents-curator"><h2 id="documents-curator">For curators</h2><p class="uard-documents__summary">Review submissions, return them for revision, check corrections and publish datasets.</p><ul class="uard-documents__links"><li><a class="uard-documents__link uard-documents__primary" href="#{request.contextPath}/curator-guide/" target="_blank" rel="noopener" hreflang="uk">Curator instructions</a><span class="uard-documents__format">Interactive workflow · Ukrainian</span></li><li><a class="uard-documents__link" href="#{request.contextPath}/curator-guide/uard-curator-a4.pdf" target="_blank" rel="noopener" hreflang="uk">Curator checklist</a><span class="uard-documents__format">PDF · 1 A4 page · Ukrainian</span></li><li><a class="uard-documents__link" href="#{request.contextPath}/curator-guide/uard-curator-workflow-uk.png" target="_blank" rel="noopener" hreflang="uk">Curator workflow diagram</a><span class="uard-documents__format">PNG · static diagram · Ukrainian</span></li><li class="uard-documents__draft"><a class="uard-documents__link" href="#{request.contextPath}/curator-guide/uard-curator-role-draft-20261212.pdf" target="_blank" rel="noopener" hreflang="uk">Curator role and responsibilities</a><span class="uard-documents__status">Draft for discussion</span><span class="uard-documents__format">PDF · 30 pages · Ukrainian</span></li></ul></section>
-</div>
-<h2 class="uard-documents__shared-title">Reference materials</h2><div class="uard-documents__shared">
-<section class="uard-documents__card" aria-labelledby="documents-reference"><h3 id="documents-reference">UaRD reference guide</h3><p>Detailed explanations of repository features, metadata fields and settings. Available in Ukrainian.</p><a class="uard-documents__link" href="#{request.contextPath}/guide/" target="_blank" rel="noopener" hreflang="uk">Open the reference guide →</a></section>
-<section class="uard-documents__card" aria-labelledby="documents-video"><h3 id="documents-video">Video guides</h3><p>Demonstrations of ORCID registration, account management and dataset creation.</p><a class="uard-documents__link" href="#{request.contextPath}/video-guides.xhtml" target="_blank" rel="noopener">Watch the videos →</a></section>
-</div></article></ui:composition>
+    <article class="uard-documents" lang="en" aria-labelledby="documents-title">
+        <div class="uard-documents__crumb">
+            <a href="#{request.contextPath}/">Home</a>
+            <span aria-hidden="true">/</span>
+            <span class="uard-documents__crumb-current">Documents and guides</span>
+        </div>
+        <h1 id="documents-title">Documents and guides</h1>
+        <p class="uard-documents__intro">Step-by-step instructions, quick checklists and reference materials for working with research data.</p>
+        <div class="uard-documents__roles">
+            <section class="uard-documents__card" aria-labelledby="documents-researcher">
+                <h2 id="documents-researcher">
+                    <i class="glyphicon glyphicon-education uard-documents__heading-icon" aria-hidden="true"></i> For researchers</h2>
+                <p class="uard-documents__summary">Prepare your data and submit them for curator review.</p>
+                <ul class="uard-documents__links">
+                    <li>
+                        <a class="uard-documents__link uard-documents__primary" href="#{request.contextPath}/researcher-guide/" target="_blank" rel="noopener" hreflang="uk">
+                            <span class="uard-documents__icon">
+                                <i class="glyphicon glyphicon-random" aria-hidden="true"></i>
+                            </span>
+                            <span class="uard-documents__link-body">
+                                <span class="uard-documents__kicker">Step by step</span>
+                                <span class="uard-documents__name">Researcher instructions</span>
+                                <span class="uard-documents__format">Interactive workflow · Ukrainian</span>
+                            </span>
+                            <i class="glyphicon glyphicon-new-window uard-documents__arrow" aria-hidden="true"></i>
+                            <span class="sr-only">Opens in a new tab</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="uard-documents__link" href="#{request.contextPath}/researcher-guide/uard-researcher-a4.pdf" target="_blank" rel="noopener" hreflang="uk">
+                            <span class="uard-documents__icon">
+                                <i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>
+                            </span>
+                            <span class="uard-documents__link-body">
+                                <span class="uard-documents__name">Researcher checklist</span>
+                                <span class="uard-documents__format">PDF · 1 A4 page · Ukrainian</span>
+                            </span>
+                            <i class="glyphicon glyphicon-new-window uard-documents__arrow" aria-hidden="true"></i>
+                            <span class="sr-only">Opens in a new tab</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="uard-documents__link" href="#{request.contextPath}/resources/docs/uard/orcid-registration.pdf" target="_blank" rel="noopener" hreflang="uk">
+                            <span class="uard-documents__icon">
+                                <i class="icon-document" aria-hidden="true"></i>
+                            </span>
+                            <span class="uard-documents__link-body">
+                                <span class="uard-documents__name">ORCID registration</span>
+                                <span class="uard-documents__format">PDF · 5 pages · Ukrainian</span>
+                            </span>
+                            <i class="glyphicon glyphicon-new-window uard-documents__arrow" aria-hidden="true"></i>
+                            <span class="sr-only">Opens in a new tab</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="uard-documents__link" href="#{request.contextPath}/resources/docs/uard/dataset-creation-publication.pdf" target="_blank" rel="noopener" hreflang="uk">
+                            <span class="uard-documents__icon">
+                                <i class="icon-document" aria-hidden="true"></i>
+                            </span>
+                            <span class="uard-documents__link-body">
+                                <span class="uard-documents__name">Creating and publishing a dataset</span>
+                                <span class="uard-documents__format">PDF · 15 pages · Ukrainian</span>
+                            </span>
+                            <i class="glyphicon glyphicon-new-window uard-documents__arrow" aria-hidden="true"></i>
+                            <span class="sr-only">Opens in a new tab</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="uard-documents__link" href="#{request.contextPath}/resources/docs/uard/dataset-additional-metadata.pdf" target="_blank" rel="noopener" hreflang="uk">
+                            <span class="uard-documents__icon">
+                                <i class="icon-document" aria-hidden="true"></i>
+                            </span>
+                            <span class="uard-documents__link-body">
+                                <span class="uard-documents__name">Additional metadata fields</span>
+                                <span class="uard-documents__format">PDF · 6 pages · Ukrainian</span>
+                            </span>
+                            <i class="glyphicon glyphicon-new-window uard-documents__arrow" aria-hidden="true"></i>
+                            <span class="sr-only">Opens in a new tab</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+            <section class="uard-documents__card" aria-labelledby="documents-curator">
+                <h2 id="documents-curator">
+                    <i class="glyphicon glyphicon-check uard-documents__heading-icon" aria-hidden="true"></i> For curators</h2>
+                <p class="uard-documents__summary">Review submissions and prepare data for publication.</p>
+                <ul class="uard-documents__links">
+                    <li>
+                        <a class="uard-documents__link uard-documents__primary" href="#{request.contextPath}/curator-guide/" target="_blank" rel="noopener" hreflang="uk">
+                            <span class="uard-documents__icon">
+                                <i class="glyphicon glyphicon-random" aria-hidden="true"></i>
+                            </span>
+                            <span class="uard-documents__link-body">
+                                <span class="uard-documents__kicker">Step by step</span>
+                                <span class="uard-documents__name">Curator instructions</span>
+                                <span class="uard-documents__format">Interactive workflow · Ukrainian</span>
+                            </span>
+                            <i class="glyphicon glyphicon-new-window uard-documents__arrow" aria-hidden="true"></i>
+                            <span class="sr-only">Opens in a new tab</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="uard-documents__link" href="#{request.contextPath}/curator-guide/uard-curator-a4.pdf" target="_blank" rel="noopener" hreflang="uk">
+                            <span class="uard-documents__icon">
+                                <i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>
+                            </span>
+                            <span class="uard-documents__link-body">
+                                <span class="uard-documents__name">Curator checklist</span>
+                                <span class="uard-documents__format">PDF · 1 A4 page · Ukrainian</span>
+                            </span>
+                            <i class="glyphicon glyphicon-new-window uard-documents__arrow" aria-hidden="true"></i>
+                            <span class="sr-only">Opens in a new tab</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="uard-documents__link" href="#{request.contextPath}/curator-guide/uard-curator-workflow-uk.png" target="_blank" rel="noopener" hreflang="uk">
+                            <span class="uard-documents__icon">
+                                <i class="glyphicon glyphicon-transfer" aria-hidden="true"></i>
+                            </span>
+                            <span class="uard-documents__link-body">
+                                <span class="uard-documents__name">Curator workflow diagram</span>
+                                <span class="uard-documents__format">PNG · static diagram · Ukrainian</span>
+                            </span>
+                            <i class="glyphicon glyphicon-new-window uard-documents__arrow" aria-hidden="true"></i>
+                            <span class="sr-only">Opens in a new tab</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="uard-documents__link" href="#{request.contextPath}/curator-guide/uard-curator-role.pdf" target="_blank" rel="noopener" hreflang="uk">
+                            <span class="uard-documents__icon">
+                                <i class="icon-document" aria-hidden="true"></i>
+                            </span>
+                            <span class="uard-documents__link-body">
+                                <span class="uard-documents__name">Curator role and responsibilities</span>
+                                <span class="uard-documents__format">PDF · 31 pages · Ukrainian</span>
+                            </span>
+                            <i class="glyphicon glyphicon-new-window uard-documents__arrow" aria-hidden="true"></i>
+                            <span class="sr-only">Opens in a new tab</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+        </div>
+        <h2 class="uard-documents__shared-title">Reference materials</h2>
+        <div class="uard-documents__shared">
+            <a class="uard-documents__reference uard-documents__link" href="#{request.contextPath}/guide/" target="_blank" rel="noopener" hreflang="uk">
+                <span class="uard-documents__icon">
+                    <i class="glyphicon glyphicon-book" aria-hidden="true"></i>
+                </span>
+                <span class="uard-documents__reference-body">
+                    <h3 id="documents-reference">UaRD reference guide</h3>
+                    <span class="uard-documents__description">Detailed explanations of repository features, metadata fields and settings. Available in Ukrainian.</span>
+                </span>
+                <span class="uard-documents__reference-tail">
+                    <span class="uard-documents__reference-action">Online reference · Ukrainian</span>
+                    <i class="glyphicon glyphicon-new-window uard-documents__arrow" aria-hidden="true"></i>
+                </span>
+                <span class="sr-only">Opens in a new tab</span>
+            </a>
+            <a class="uard-documents__reference uard-documents__link" href="#{request.contextPath}/video-guides.xhtml" target="_blank" rel="noopener">
+                <span class="uard-documents__icon">
+                    <i class="glyphicon glyphicon-facetime-video" aria-hidden="true"></i>
+                </span>
+                <span class="uard-documents__reference-body">
+                    <h3 id="documents-video">Video guides</h3>
+                    <span class="uard-documents__description">Demonstrations of ORCID registration, account management and dataset creation.</span>
+                </span>
+                <span class="uard-documents__reference-tail">
+                    <span class="uard-documents__reference-action">Watch the videos</span>
+                    <i class="glyphicon glyphicon-new-window uard-documents__arrow" aria-hidden="true"></i>
+                </span>
+                <span class="sr-only">Opens in a new tab</span>
+            </a>
+            <a class="uard-documents__reference uard-documents__link" href="#{request.contextPath}/resources/docs/uard/fair-data-management.pdf" target="_blank" rel="noopener" hreflang="uk">
+                <span class="uard-documents__icon">
+                    <i class="glyphicon glyphicon-leaf" aria-hidden="true"></i>
+                </span>
+                <span class="uard-documents__reference-body">
+                    <h3 id="documents-fair">Methodological recommendations</h3>
+                    <span class="uard-documents__description">Research data management and implementing the FAIR principles.</span>
+                </span>
+                <span class="uard-documents__reference-tail">
+                    <span class="uard-documents__format">PDF · 101 pages · Ukrainian</span>
+                    <i class="glyphicon glyphicon-new-window uard-documents__arrow" aria-hidden="true"></i>
+                </span>
+                <span class="sr-only">Opens in a new tab</span>
+            </a>
+        </div>
+    </article>
+</ui:composition>

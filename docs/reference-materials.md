@@ -1,82 +1,150 @@
-# Documents and reference materials catalog
+# Documents and reference materials
 
-Public route: `/documents.xhtml`. Target: Dataverse 6.12.
+Public catalog: `/documents.xhtml`. Target: Dataverse 6.12.
 
-The **Documents / Документи** entry in the supported custom footer now opens
-a bilingual catalog of all eight user-facing reference materials. Native
-Dataverse locale `en` selects the English fragment; `ua`/`uk` and fallback
-select Ukrainian. The page reuses `dataverse_template.xhtml`, including native
-authentication, support, locale selection and the configured footer.
+The Documents / Документи footer entry opens a catalog grouped by researchers,
+curators and shared reference materials. The native Dataverse locale selects the
+English (`en`) or Ukrainian (`ua`/`uk` and fallback) content. Native authentication,
+locale switching, support actions and the configured footer remain intact.
 
-## Grouping and destinations
+## Published resources (15 December 2026)
 
-| Group | Material | Destination |
-| --- | --- | --- |
-| Researchers | Interactive instructions | `/researcher-guide/` |
-| Researchers | One-page A4 checklist | `/researcher-guide/uard-researcher-a4.pdf` |
-| Curators | Interactive instructions | `/curator-guide/` |
-| Curators | One-page A4 checklist | `/curator-guide/uard-curator-a4.pdf` |
-| Curators | Static workflow diagram | `/curator-guide/uard-curator-workflow-uk.png` |
-| Curators | Role and responsibilities | `/curator-guide/uard-curator-role-draft-20261212.pdf` |
-| Shared reference | Written reference guide | `/guide/` |
-| Shared reference | Video guide catalog | `/video-guides.xhtml` |
+| Group | Material | Public destination | Size |
+| --- | --- | --- | --- |
+| Researchers | Interactive instructions | `/researcher-guide/` | HTML |
+| Researchers | Printable checklist | `/researcher-guide/uard-researcher-a4.pdf` | 1 A4 page |
+| Researchers | ORCID registration | `/resources/docs/uard/orcid-registration.pdf` | 5 pages |
+| Researchers | Dataset creation/publication | `/resources/docs/uard/dataset-creation-publication.pdf` | 15 pages |
+| Researchers | Additional metadata fields | `/resources/docs/uard/dataset-additional-metadata.pdf` | 6 pages |
+| Curators | Interactive instructions | `/curator-guide/` | HTML |
+| Curators | Printable checklist | `/curator-guide/uard-curator-a4.pdf` | 1 A4 page |
+| Curators | Workflow diagram | `/curator-guide/uard-curator-workflow-uk.png` | PNG |
+| Curators | Role and responsibilities | `/curator-guide/uard-curator-role.pdf` | 31 pages |
+| Shared | Written reference | `/guide/` | HTML |
+| Shared | Video instructions | `/video-guides.xhtml` | Native page |
+| Shared | Data management / FAIR recommendations | `/resources/docs/uard/fair-data-management.pdf` | 101 pages |
 
-The role PDF retains **Проєкт для обговорення / Draft for discussion**.
-English UI labels explicitly identify Ukrainian-only destinations. All material
-links open a new tab with `noopener`; Ukrainian destinations use `hreflang="uk"`.
-The PNG is the existing approved static diagram, copied byte-for-byte from the
-curator-guide workspace into the maintained `customization/curator-guide/` assets.
-The working Gemini/Claude prompts and internal QA documents are not published.
+The Help / Допомога dropdown contains nine links in three groups: interactive
+instructions, PDF instructions, and reference materials. PDF titles wrap within
+the viewport; mobile targets are at least 44px high. Printable checklists and the
+static diagram remain available in the fuller catalog.
 
-## Source and maintenance
+All supplied PDFs are published unchanged. The curator role document is the new
+`Роль_куратора_даних_у_НРДД_12.12.2026.docx.pdf`, SHA-256
+`fc1d8e6965860acf36122a08ee1d69d7c1c084e184324c35af75eb4b02be49bd`.
+The previous `/curator-guide/uard-curator-role-draft-20261212.pdf` URL now serves
+the same new bytes for compatibility, while visible links use the stable filename.
+Original filenames, page counts and hashes are recorded in
+`customization/reference-materials/pdf/manifest.json`.
 
-- `src/main/webapp/documents.xhtml`: native Facelets wrapper and page metadata.
-- `src/main/webapp/uard/content/documents.{uk,en}.xhtml`: editable catalog text.
-- `src/main/webapp/resources/css/uard/documents.css`: scoped responsive styles.
-- `customization/footer/links.json`: `documents` points to `/documents.xhtml`.
-- `customization/branding/custom-footer.html`: generated footer output.
-- `customization/curator-guide/uard-curator-workflow-uk.png`: original diagram.
+Our interactive pages and regenerated A4 checklists have no prototype/revision or
+discussion labels. Dataverse 6.12 references and dataset-version instructions are
+retained. Source-document contents, including any document's own edition text,
+have not been rewritten. Repository policy and technical actions remain separate
+within the guides; removing an editorial label does not change Dataverse behavior.
 
-Rebuild and check the footer after editing its source manifest:
+## Maintenance
+
+- Catalog wrapper: `src/main/webapp/documents.xhtml`.
+- Catalog translations: `src/main/webapp/uard/content/documents.{uk,en}.xhtml`.
+- Styles: `src/main/webapp/resources/css/uard/{documents,reference-menu}.css`.
+- Native Help: `dataverse_header.xhtml`, scoped `org.header.guides.*` bundle keys.
+- Canonical standalone guides/A4s: `customization/interactive-guides/`.
+- Canonical role PDF and PNG: `customization/curator-guide/`.
+- Four canonical PDFs and provenance manifest: `customization/reference-materials/pdf/`.
+- Asset map: `customization/reference-materials/assets.json`.
+- Footer source: `customization/footer/links.json`.
+
+Generate and check the versioned public application resources before a build:
 
 ```bash
-python3 scripts/customization/build-footer.py
+python3 scripts/customization/build-reference-materials.py
+python3 scripts/customization/build-reference-materials.py --check
 python3 scripts/customization/build-footer.py --check
 ```
 
-Catalog fragments and CSS are ordinary source files; they require no additional
-JavaScript, search service, database settings or independent language selector.
-Other installations must provide the existing standalone guide/PDF aliases,
-and deploy the PNG beside the curator guide, before activating the catalog.
+The 11 generated assets under `src/main/webapp` ship in a regular WAR. Two narrow
+PrettyFaces mappings provide `/curator-guide/` and `/researcher-guide/` directory
+URLs, matching the existing `/guide/` approach. No database or Apache configuration
+change is required for a fresh installation. UaRD2 already has Apache aliases for
+the two interactive guides; deploy the same guide files into those alias directories
+as well as the application to keep both serving paths equal.
 
-## Confirmed UaRD2 deployment
+## Local and UaRD2 deployment
 
-Release/rollback directory: `/home/designer/uard-releases/documents-catalog.UtzeAv/`.
-Installed four new application files (wrapper, both fragments and CSS), the PNG
-under the existing `/curator-guide/` Apache alias, and one narrow change in
-`/dv/design/custom-footer.html`. The server-specific footer was preserved byte
-for byte except replacing its pending Documents span with the new anchor.
-No complete local footer, stylesheet, translations or application build was
-copied over server-specific customizations. No service restart was necessary.
+Both installations were updated on 15 December 2026. Local development uses the
+existing `dev_dataverse` container and exploded WAR. Only the planned resources,
+header/menu keys and two URL mappings were merged into that WAR, followed by
+`./scripts/dev/dev-deploy-frd.sh`. No Maven build or broad source synchronization
+was run, to preserve unrelated unfinished Java/metadata work in the mounted checkout.
 
-Audit: 2133 files checked; exactly six planned files changed/added.
-All existing permissions/ownership and unrelated file contents were retained.
-Dataverse reports 6.12. The maintained archive is
-`dataverse-documents-catalog-after.war`, SHA-256:
-`657d0071db603da4df0b4bfdc6551acd3cd2515f66bfe16d16930f485f7b7c0a`.
-The external footer and PNG remain companion files in the release; the PNG is
-not inside this application archive.
+Local audit checked 2,079 files and found exactly 23 planned changes. Four are
+mounted source files in the main checkout: both external bundles, the footer and
+its link manifest. Their unrelated content and existing staged work are preserved.
+The canonical implementation stays on `codex/interactive-guide-menu`; a future
+full FRD build must include this branch's source/resources, rather than rebuilding
+an unrelated checkout's older header.
 
-Validation passed: all three XHTML files parse; both fragments have eight material
-links; footer build/check is reproducible; public HTTPS returns 200 for the page,
-CSS and all eight destinations. Anonymous browser checks covered the actual
-homepage footer -> catalog navigation, Ukrainian -> English -> Ukrainian text,
-draft status, and readable 1280px/390px layouts without horizontal overflow.
-Local FRD was not run because this isolated worktree is not the shared container's
-mounted checkout; runtime checks used the requested UaRD2 installation.
+UaRD2 release and rollback directory:
+`/home/designer/uard-releases/reference-materials-20261215.EM6fH9/`.
+Payara restarted successfully. Audit checked 2,146 files and confirmed exactly 26
+planned changes with all unrelated bytes and existing ownership/modes retained.
+The release contains originals, the exact plan, amendments, verification output and
+a maintained WAR (`dataverse-reference-materials-after.war`, SHA-256
+`aba9d896ca99bc735d876b6eefdd5835aacbe6bb025416d59a162b07efe1f629`). To roll back, stop `payara_domain1.service`, run the release's
+`sudo python3 deploy.py remote rollback`, then start that service. The helper
+checks installed hashes before restoring/removing only task files. No database,
+permission setting or Apache configuration was changed.
 
-Rollback: restore the original external footer from `before-changes.tar`, then
-remove only the five files added by this release, using the recorded plan/hashes.
-The release helper guards each removal by its expected hash. No database or
-Apache configuration restore is needed. Existing guide pages, PDFs, upper Help
-menu and all unrelated resources remain unchanged.
+Validation: all 12 catalog destinations return HTTP 200 on both app runtimes; the
+five supplied PDF hashes match the originals, and the legacy role link has the new
+hash. Both A4s render on one page and were visually inspected. Native browser
+checks covered UK -> EN -> UK on both hosts, nine Help destinations, the updated
+31-page role link, guide/checklist interactivity, responsive 390px navigation and
+absence of horizontal overflow. The footer contains the actual Documents link.
+The public UaRD2 catalog and guide routes were verified in the browser. Both
+applications report Dataverse 6.12. No push, merge or branch deletion was performed.
+
+Earlier catalog deployment for history:
+`/home/designer/uard-releases/documents-catalog.UtzeAv/`; it is superseded by this
+release. Working Gemini/Claude prompts and internal QA material are not published.
+
+
+## Catalog with icons (15 December 2026)
+
+The selected “Розділи з іконками” layout is deployed on local development and UaRD2.
+Two rectangular role panels contain complete clickable document rows, with formats
+and page counts inside each link. Shared resources use three complete linked tiles.
+The 12 destinations and their Ukrainian/English locale selection are unchanged.
+Decorative icons use the Bootstrap Glyphicons and Dataverse fontcustom fonts already
+loaded by the native template. They require no third-party script, CDN or new font.
+Each link keeps its visible name, `noopener`, new-tab target and screen-reader cue.
+
+Colors match the live homepage: ink `#07376b`, action `#0067ad`, muted `#355775`,
+light-blue accent `#eaf5fc`, borders `#d5e6f3`, and Arial / Helvetica Neue typography.
+Container corners stay square. The stylesheet is scoped to `.uard-documents`.
+The build/check helper maintains a content-hash query on the catalog stylesheet URL
+so an updated stylesheet is not hidden behind the browser's previous cached copy.
+
+Only four application files changed in this visual update: the wrapper, both content
+fragments and scoped CSS. Local targeted FRD redeployment completed. UaRD2 Payara
+restarted to invalidate its compiled Facelets cache. Audits confirmed exactly four
+planned changes out of 2,079 local / 2,146 remote files; all other bytes and existing
+ownership/modes were preserved. No database, authentication, permissions, native
+header/footer or global branding settings changed in this follow-up.
+
+UaRD2 release/rollback directory:
+`/home/designer/uard-releases/catalog-icons-20261215.fTLYMR/`.
+Maintained archive: `dataverse-catalog-icons-after.war`, SHA-256
+`df2f93a8d22fa5d737c95a5529b5343b81d2b1d998957dfddc708182a80b49ce`.
+To roll back, stop `payara_domain1.service`, run the release's
+`sudo python3 deploy-catalog.py remote rollback`, then restart that service.
+The helper checks current hashes and restores only the four original files.
+
+Checks passed: XHTML parsing, unique destination sets, 26 decorative icons per
+locale, generated-asset/footer checks, original supplied PDF hashes and HTTP 200
+for all 12 material destinations. Browser checks on both hosts confirmed native
+icons/font loading, homepage colors, UK -> EN -> UK switching and readable 1280px /
+320px layouts without horizontal overflow. Source and the earlier reference-PDF
+addition are committed locally on the retained `codex/interactive-guide-menu`
+branch at the user's request; no push, merge or branch deletion is authorized.

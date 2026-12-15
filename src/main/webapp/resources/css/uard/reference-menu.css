@@ -1,0 +1,4 @@
+#uard-guides-menu+.dropdown-menu{min-width:300px;max-width:calc(100vw - 30px)}
+#uard-guides-menu+.dropdown-menu>li>a{white-space:normal;overflow-wrap:anywhere;padding-top:7px;padding-bottom:7px}
+#uard-guides-menu+.dropdown-menu>.dropdown-header{font-weight:600;color:#536579;padding-top:10px}
+@media(max-width:767px){#uard-guides-menu+.dropdown-menu{min-width:0;max-width:100%;width:100%}#uard-guides-menu+.dropdown-menu>li>a{min-height:44px}}

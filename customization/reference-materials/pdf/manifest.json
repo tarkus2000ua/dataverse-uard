@@ -1,0 +1,27 @@
+{
+  "orcid-registration.pdf": {
+    "original": "Інструкція зі створення акаунту на сайті НДДР через ORCID.docx.pdf",
+    "pages": 5,
+    "sha256": "c94b7803dfa810cf25479ffc55493eef8c031c4c71772ef4452ffdf0248b895f"
+  },
+  "dataset-creation-publication.pdf": {
+    "original": "Інструкція створення та публікація набору даних НРДД (для  ЗВО).docx.pdf",
+    "pages": 15,
+    "sha256": "7610bc7f674369f51eca61ad4adacd4c4e381b9dbfe34399ba77cfb0f6b7f981"
+  },
+  "dataset-additional-metadata.pdf": {
+    "original": "Інструкція створення набору даних НРДД допоміжні поля.docx.pdf",
+    "pages": 6,
+    "sha256": "85ef98a7e9597cb45b1596953e1033042291563baeb9036ad501261191db546c"
+  },
+  "fair-data-management.pdf": {
+    "original": "Методичні_рекомендації_УДД_FAIR_2026.docx.pdf",
+    "pages": 101,
+    "sha256": "d3fea948d695b490abd9742c69d99d82d4004c3180df35884ff9acccc5114ccf"
+  },
+  "uard-curator-role.pdf": {
+    "original": "Роль_куратора_даних_у_НРДД_12.12.2026.docx.pdf",
+    "pages": 31,
+    "sha256": "fc1d8e6965860acf36122a08ee1d69d7c1c084e184324c35af75eb4b02be49bd"
+  }
+}

@@ -341,17 +341,43 @@ the four guide links and the retained branch remain unchanged. See the follow-up
 deployment/rollback entry in `docs/interactive-guides.md`.
 
 The curator role PDF is now linked from Help and before the standalone curator
-workflow, explicitly marked as a discussion draft. The unchanged original and
+workflow, with the replacement 31-page PDF and no discussion badge. The unchanged attachment and
 idempotent HTML patcher are versioned; see `docs/interactive-guides.md` for
-deployment/rollback and byte-identity verification. Retain the draft status.
+deployment/rollback and byte-identity verification. See the 15 December update.
 
 
 ## Documents catalog in the footer
 
-The native bilingual `/documents.xhtml` page groups all eight public reference
+The native bilingual `/documents.xhtml` page now groups twelve public reference
 materials by researcher/curator/shared use. The Documents footer entry is now a
-link. The curator role PDF retains its discussion-draft status; the static PNG
+link. The curator role PDF uses the replacement document without a draft badge; the static PNG
 diagram is now hosted beside the existing curator guide. UaRD2 deployment,
 preservation audit and UK/EN/mobile/footer-navigation checks passed; see
 `docs/reference-materials.md`. Work continues on the retained local
 `codex/interactive-guide-menu` branch without push.
+
+
+## Reference PDFs on local and UaRD2 (15 December 2026)
+
+Three PDF instructions and the FAIR methodological recommendations are available
+from grouped Help and `/documents.xhtml` on both hosts. The curator role attachment
+is the supplied new 31-page file, with a stable URL and backward-compatible old URL.
+Our interactive HTML and A4s no longer show prototype/revision/discussion labels.
+Canonical sources and generated WAR resources are on `codex/interactive-guide-menu`.
+Local targeted FRD deployment and UaRD2 restart, file-preservation audits, original
+PDF hashes and bilingual/mobile browser checks passed. See `docs/reference-materials.md`.
+The main shared checkout remains on its unrelated branch, with its existing work
+preserved; only four mounted bundle/footer source files were narrowly updated for
+local parity. Include this feature's sources before a later full FRD rebuild.
+The user subsequently requested a local commit only; do not push, merge or remove the retained branch.
+
+
+## Icon-based document catalog (15 December 2026)
+
+The approved two-role layout now uses native icons, complete linked rows and shared
+reference tiles. Its palette/type match the live homepage. Both local development
+and UaRD2 were deployed and checked, including UK/EN, 320px overflow and unchanged
+PDF/destination checks. Runtime changes are limited to four catalog files, recorded
+in `docs/reference-materials.md`. The source stylesheet cache key is maintained by
+`build-reference-materials.py`. The reference-PDF addition and this redesign are
+committed locally on `codex/interactive-guide-menu`; keep it, without merge or push.

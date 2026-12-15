@@ -9,6 +9,16 @@
         <view-id value="/guide/index.html" />
     </url-mapping>
 
+    <url-mapping id="uard-curator-guide">
+        <pattern value="/curator-guide/" />
+        <view-id value="/curator-guide/index.html" />
+    </url-mapping>
+
+    <url-mapping id="uard-researcher-guide">
+        <pattern value="/researcher-guide/" />
+        <view-id value="/researcher-guide/index.html" />
+    </url-mapping>
+
     <url-mapping id="dataverse">
         <pattern value="/dataverse/#{alias}" />
         <view-id value="/dataverse.xhtml" />

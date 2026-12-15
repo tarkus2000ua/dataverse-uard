@@ -1,0 +1,46 @@
+[
+  {
+    "source": "customization/interactive-guides/curator/index.html",
+    "destination": "curator-guide/index.html"
+  },
+  {
+    "source": "customization/interactive-guides/curator/uard-curator-a4.pdf",
+    "destination": "curator-guide/uard-curator-a4.pdf"
+  },
+  {
+    "source": "customization/interactive-guides/researcher/index.html",
+    "destination": "researcher-guide/index.html"
+  },
+  {
+    "source": "customization/interactive-guides/researcher/uard-researcher-a4.pdf",
+    "destination": "researcher-guide/uard-researcher-a4.pdf"
+  },
+  {
+    "source": "customization/curator-guide/uard-curator-role.pdf",
+    "destination": "curator-guide/uard-curator-role.pdf"
+  },
+  {
+    "source": "customization/curator-guide/uard-curator-role.pdf",
+    "destination": "curator-guide/uard-curator-role-draft-20261212.pdf"
+  },
+  {
+    "source": "customization/curator-guide/uard-curator-workflow-uk.png",
+    "destination": "curator-guide/uard-curator-workflow-uk.png"
+  },
+  {
+    "source": "customization/reference-materials/pdf/orcid-registration.pdf",
+    "destination": "resources/docs/uard/orcid-registration.pdf"
+  },
+  {
+    "source": "customization/reference-materials/pdf/dataset-creation-publication.pdf",
+    "destination": "resources/docs/uard/dataset-creation-publication.pdf"
+  },
+  {
+    "source": "customization/reference-materials/pdf/dataset-additional-metadata.pdf",
+    "destination": "resources/docs/uard/dataset-additional-metadata.pdf"
+  },
+  {
+    "source": "customization/reference-materials/pdf/fair-data-management.pdf",
+    "destination": "resources/docs/uard/fair-data-management.pdf"
+  }
+]

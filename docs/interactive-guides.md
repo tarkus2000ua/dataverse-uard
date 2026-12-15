@@ -97,7 +97,7 @@ not run for the same shared-container/worktree reason documented above.
 This follow-up remains a local commit on the retained task branch, without push.
 
 
-## Curator role discussion draft
+## Curator role discussion draft (historical; superseded 15 December 2026)
 
 The original 30-page PDF dated 12 December 2026 is published without editing at
 `/curator-guide/uard-curator-role-draft-20261212.pdf`. Its Ukrainian link title
@@ -108,8 +108,8 @@ is **Роль та обов’язки куратора**, with a separate visib
 - the interactive curator page, before its workflow diagram.
 
 English UI uses Curator role and responsibilities / Draft for discussion;
-the PDF remains Ukrainian with `hreflang="uk"`. The draft label must remain
-until a clean, approved document is supplied. Its editorial comments and
+the PDF remains Ukrainian with `hreflang="uk"`. This historical label was removed at the user’s request on 15 December 2026,
+when the replacement 31-page document was supplied. Its editorial comments and
 placeholders have deliberately not been changed or interpreted as site policy.
 
 Versioned original: `customization/curator-guide/uard-curator-role-draft-20261212.pdf`.
@@ -140,3 +140,19 @@ Rollback: stop Payara, restore the five existing files from `before-changes.tar`
 remove only the PDF added by this release, then start the same service. The release
 helper guards that removal by its expected hash. No database/Apache change is needed.
 Source remains a local commit on the retained branch; no push is authorized.
+
+
+## Final guide pages and additional reference PDFs (15 December 2026)
+
+See [the current resource catalog and deployment record](reference-materials.md).
+The new 31-page curator role document replaces the previous 30-page attachment;
+visible links use `uard-curator-role.pdf`, and the legacy URL serves the new file.
+Discussion/prototype/revision labels were removed from our HTML and regenerated
+one-page A4s. Supplied source PDFs were not edited. The standalone HTML, A4s and
+public copies are now versioned and served from the WAR on local development;
+UaRD2's existing Apache aliases are kept synchronized. This supersedes the older
+notes saying the guides require separately supplied aliases or retain draft status.
+The Help dropdown now has three labeled groups and nine destinations, and the
+footer catalog has twelve materials. Both local and UaRD2 deployments were checked.
+Source changes are included in the subsequent user-requested local catalog commit
+on the retained task branch, without push, merge or branch deletion.

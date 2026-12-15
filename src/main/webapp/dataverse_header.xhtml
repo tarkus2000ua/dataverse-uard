@@ -9,6 +9,7 @@
                 xmlns:o="http://omnifaces.org/ui"
                 xmlns:of="http://omnifaces.org/functions"
                 xmlns:iqbs="http://xmlns.jcp.org/jsf/composite/iqbs">
+    <h:outputStylesheet library="css" name="uard/reference-menu.css"/>
     <o:resourceInclude path="/CustomizationFilesServlet?customFileType=header" rendered="#{!widgetWrapper.widgetView}"/>
     <o:importFunctions type="edu.harvard.iq.dataverse.authorization.groups.impl.builtin.AuthenticatedUsers" />
     <ui:param name="showAddDataverseLink" value="#{permissionsWrapper.authUsersCanCreateDataversesInDataverse(settingsWrapper.rootDataverse)}"/>
@@ -80,6 +81,18 @@
                                 <h:outputText value="#{bundle['org.header.guides.help']}"/> <b class="caret"></b>
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="uard-guides-menu">
+                                <li class="dropdown-header"><h:outputText value="#{bundle['org.header.guides.workflows']}"/></li>
+                                <li><a href="#{request.contextPath}/researcher-guide/" target="_blank" rel="noopener" hreflang="uk"><h:outputText value="#{bundle['org.header.guides.researcher']}"/></a></li>
+                                <li><a href="#{request.contextPath}/curator-guide/" target="_blank" rel="noopener" hreflang="uk"><h:outputText value="#{bundle['org.header.guides.curator']}"/></a></li>
+                                <li role="separator" class="divider"></li>
+                                <li class="dropdown-header"><h:outputText value="#{bundle['org.header.guides.pdf']}"/></li>
+                                <li><a href="#{request.contextPath}/resources/docs/uard/orcid-registration.pdf" target="_blank" rel="noopener" hreflang="uk"><h:outputText value="#{bundle['org.header.guides.orcidPdf']}"/></a></li>
+                                <li><a href="#{request.contextPath}/resources/docs/uard/dataset-creation-publication.pdf" target="_blank" rel="noopener" hreflang="uk"><h:outputText value="#{bundle['org.header.guides.datasetPdf']}"/></a></li>
+                                <li><a href="#{request.contextPath}/resources/docs/uard/dataset-additional-metadata.pdf" target="_blank" rel="noopener" hreflang="uk"><h:outputText value="#{bundle['org.header.guides.metadataPdf']}"/></a></li>
+                                <li role="separator" class="divider"></li>
+                                <li class="dropdown-header"><h:outputText value="#{bundle['org.header.guides.reference']}"/></li>
+                                <li><a href="#{request.contextPath}/resources/docs/uard/fair-data-management.pdf" target="_blank" rel="noopener" hreflang="uk"><h:outputText value="#{bundle['org.header.guides.fairPdf']}"/></a></li>
+                                <li><a href="#{request.contextPath}/curator-guide/uard-curator-role.pdf" target="_blank" rel="noopener" hreflang="uk"><h:outputText value="#{bundle['org.header.guides.curatorRole']}"/></a></li>
                                 <li>
                                     <a href="#{uardApiUi.launchRestricted ? '/guide/' : settingsWrapper.get(':NavbarGuidesUrl', settingsWrapper.guidesBaseUrl.concat('/').concat(settingsWrapper.guidesVersion).concat('/user'))}" target="_blank" rel="noopener">
                                         <h:outputText value="#{bundle['org.header.guides.written']}"/>
@@ -88,22 +101,6 @@
                                 <li>
                                     <a href="#{request.contextPath}/video-guides.xhtml" target="_blank" rel="noopener">
                                         <h:outputText value="#{bundle['org.header.guides.videos']}"/>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#{request.contextPath}/curator-guide/" target="_blank" rel="noopener" hreflang="uk">
-                                        <h:outputText value="#{bundle['org.header.guides.curator']}"/>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#{request.contextPath}/curator-guide/uard-curator-role-draft-20261212.pdf" target="_blank" rel="noopener" hreflang="uk">
-                                        <h:outputText value="#{bundle['org.header.guides.curatorRole']}"/>
-                                        <span class="small text-muted show"><h:outputText value="#{bundle['org.header.guides.draft']}"/></span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#{request.contextPath}/researcher-guide/" target="_blank" rel="noopener" hreflang="uk">
-                                        <h:outputText value="#{bundle['org.header.guides.researcher']}"/>
                                     </a>
                                 </li>
                             </ul>

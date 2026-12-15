@@ -4,6 +4,33 @@ This file records intentional changes to Dataverse 6.12 source and their upgrade
 review points. Branding HTML/CSS, translations and assets under `customization/`
 are maintained separately.
 
+## Icon-based Documents catalog (2026-12-15)
+
+The native `documents.xhtml` wrapper keeps its template, metadata and locale include;
+only its scoped stylesheet URL gains a generated content hash. The two editorial
+catalog fragments now use full linked rows/tiles with decorative Bootstrap/Dataverse
+font icons, format text and new-tab cues. All 12 destinations are retained. Scoped
+`resources/css/uard/documents.css` uses the live homepage palette and typography,
+rectangular role panels, mobile stacking and keyboard focus styling. No global CSS,
+Java, JSF action/permission binding or new frontend dependency is involved. Preserve
+these editorial fragments, scoped styles and the cache-key build check on upgrades.
+
+## Reference materials and final guide pages (2026-12-15)
+
+`dataverse_header.xhtml` groups nine Help links into interactive instructions, PDF
+instructions and reference materials. It retains the native configured written-guide
+expression, authentication/locale/action bindings and dropdown ID. New short labels
+use `org.header.guides.*` in the packaged English and external English/Ukrainian
+bundles; `resources/css/uard/reference-menu.css` scopes wrapping/mobile styles.
+The two `uard-*-guide` entries in `WEB-INF/pretty-config.xml` map directory URLs to
+standalone HTML, as the existing user guide does. They do not change dataset routes.
+The catalog fragments add three PDF instructions and FAIR recommendations, use the
+replacement 31-page role PDF, and drop its discussion badge. The generated static
+assets ship with the WAR; their canonical sources and builder live under
+`customization/` and `scripts/customization/`. Upgrade review: preserve menu labels,
+stylesheet registration, directory mappings and the native catalog wrapper. No
+Java, permission checks or workflow implementation changed.
+
 ## Author identifier tooltip (2026-12-07)
 
 `src/main/java/propertyFiles/citation.properties` changes only
