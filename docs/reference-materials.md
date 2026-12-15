@@ -148,3 +148,19 @@ icons/font loading, homepage colors, UK -> EN -> UK switching and readable 1280p
 320px layouts without horizontal overflow. Source and the earlier reference-PDF
 addition are committed locally on the retained `codex/interactive-guide-menu`
 branch at the user's request; no push, merge or branch deletion is authorized.
+
+
+## Compact Help menu and matching instructions (15 December 2026)
+
+The nine Help links now have leading native icons; the five PDF destinations also
+have compact PDF badges. Two dividers preserve the three groups. Visible group
+headings were removed to reduce the dropdown's height. Native Bootstrap opening,
+keyboard behavior, locale selection, all destinations and the server's configured
+written-guide expression are retained. No new external dependency was added.
+The menu uses the same scoped palette as the catalog, with 44px minimum targets,
+wrapping titles and visible focus. The native header now loads the scoped menu CSS
+through a content-hash URL, maintained by the reference-materials build/check helper.
+The shared guide theme and six-file UaRD2 deployment/rollback record are documented
+in `docs/interactive-guides.md`. Browser checks covered nine rendered icons, five
+PDF badges, two dividers, no visible group headings, UK/EN labels and no page overflow
+in compact navigation. Interactive guide content, code and printable PDFs are preserved.

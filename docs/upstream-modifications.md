@@ -4,6 +4,17 @@ This file records intentional changes to Dataverse 6.12 source and their upgrade
 review points. Branding HTML/CSS, translations and assets under `customization/`
 are maintained separately.
 
+## Compact native Help and guide theme (2026-12-15)
+
+`dataverse_header.xhtml` decorates the nine existing Help destinations with native
+Bootstrap/Dataverse font icons and five PDF badges. It keeps two dividers and drops
+visible group headings. All anchor destinations and server-specific JSF expressions
+are preserved by the narrow shared updater. The menu stylesheet is a scoped native
+resource with a generated hash query; no global branding or authorization logic changed.
+`build-reference-materials.py` also embeds a canonical screen-only shared theme into
+the two standalone guides. Existing print styles, steps, content and scripts remain
+unchanged. Preserve the scoped CSS, menu decoration and build/check hooks on upgrades.
+
 ## Icon-based Documents catalog (2026-12-15)
 
 The native `documents.xhtml` wrapper keeps its template, metadata and locale include;

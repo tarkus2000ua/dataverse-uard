@@ -381,3 +381,15 @@ PDF/destination checks. Runtime changes are limited to four catalog files, recor
 in `docs/reference-materials.md`. The source stylesheet cache key is maintained by
 `build-reference-materials.py`. The reference-PDF addition and this redesign are
 committed locally on `codex/interactive-guide-menu`; keep it, without merge or push.
+
+
+## Help menu and guide styling (15 December 2026)
+
+Help now uses nine native icons, five PDF badges and two dividers, without visible
+section headings. The curator/researcher pages share the homepage palette and font;
+their route behavior, sticky desktop panel, numbered nodes, arrows, checks and A4s
+are retained. Shared theme source/build checks and local/UaRD2 deployment audits
+are in `docs/interactive-guides.md`. This follow-up is a separate local commit from
+catalog commit `e1c3ebd793`, on `codex/interactive-guide-menu`; retain the branch and
+do not push or merge. The main shared checkout and its unrelated index/working files
+were verified unchanged from this task's start.

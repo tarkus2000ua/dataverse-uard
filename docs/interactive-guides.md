@@ -156,3 +156,41 @@ The Help dropdown now has three labeled groups and nine destinations, and the
 footer catalog has twelve materials. Both local and UaRD2 deployments were checked.
 Source changes are included in the subsequent user-requested local catalog commit
 on the retained task branch, without push, merge or branch deletion.
+
+
+## Shared homepage theme (15 December 2026)
+
+The curator and researcher interactive pages now use the homepage/catalog palette
+and Arial / Helvetica Neue typography. Light-blue preparation panels remain distinct
+from the recurring work; selected numbered nodes retain their strong right border,
+rounded corners and thick 7px arrows. Desktop explanations stay sticky. Container
+corners remain square. Positive/risk result colors retain their semantic meaning.
+The curator role attachment link has proper spacing between its title and PDF size.
+
+The canonical screen-only theme is `customization/interactive-guides/theme.css`.
+`build-reference-materials.py` embeds its maintained style block into both canonical
+HTML pages before copying the 11 public assets into the WAR. `--check` verifies the
+embedded theme and output equality, alongside stylesheet content-hash URLs.
+The guide HTML remains self-contained when served through the existing Apache
+aliases. Existing content, route markup and both scripts in each page were checked
+byte-for-byte outside style blocks; the A4 files and print CSS are unchanged.
+
+Local targeted FRD redeployment completed. UaRD2 release/rollback:
+`/home/designer/uard-releases/guide-styles-20261215.UfTPDV/`.
+The existing Payara service restarted for the native menu's compiled view cache.
+Audit confirmed four local / six remote planned files, out of 2,079 / 2,146 checked;
+all unrelated bytes and existing file ownership/modes were preserved. The remote
+changes are the header, scoped menu CSS and two guide HTML pages in both the WAR
+and existing Apache aliases. No database, authorization or Apache configuration changed.
+Maintained WAR: `dataverse-guide-styles-after.war`, SHA-256
+`327e0c5dbf221c1cc6673d69ed0e7f13d5202e6287d93998f27b4f15cb680bb4`.
+Rollback: stop `payara_domain1.service`, run the release's
+`sudo python3 deploy.py remote rollback`, then restart the same service. The helper
+checks installed hashes and restores only planned files.
+
+Browser checks confirmed the new fonts/colors, sticky detail panels, square
+containers, retained arrow width, step selection and a live seven-check counter.
+The theme does not change the existing responsive breakpoints or print styles.
+Source content/script checks and the resource/footer build checks passed. The
+follow-up is committed separately from the catalog on the retained task branch,
+without push or merge.

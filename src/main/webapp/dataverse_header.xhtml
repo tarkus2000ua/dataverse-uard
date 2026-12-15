@@ -9,7 +9,7 @@
                 xmlns:o="http://omnifaces.org/ui"
                 xmlns:of="http://omnifaces.org/functions"
                 xmlns:iqbs="http://xmlns.jcp.org/jsf/composite/iqbs">
-    <h:outputStylesheet library="css" name="uard/reference-menu.css"/>
+    <link rel="stylesheet" href="#{request.contextPath}/resources/css/uard/reference-menu.css?v=adb274aa9561" />
     <o:resourceInclude path="/CustomizationFilesServlet?customFileType=header" rendered="#{!widgetWrapper.widgetView}"/>
     <o:importFunctions type="edu.harvard.iq.dataverse.authorization.groups.impl.builtin.AuthenticatedUsers" />
     <ui:param name="showAddDataverseLink" value="#{permissionsWrapper.authUsersCanCreateDataversesInDataverse(settingsWrapper.rootDataverse)}"/>
@@ -81,26 +81,23 @@
                                 <h:outputText value="#{bundle['org.header.guides.help']}"/> <b class="caret"></b>
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="uard-guides-menu">
-                                <li class="dropdown-header"><h:outputText value="#{bundle['org.header.guides.workflows']}"/></li>
-                                <li><a href="#{request.contextPath}/researcher-guide/" target="_blank" rel="noopener" hreflang="uk"><h:outputText value="#{bundle['org.header.guides.researcher']}"/></a></li>
-                                <li><a href="#{request.contextPath}/curator-guide/" target="_blank" rel="noopener" hreflang="uk"><h:outputText value="#{bundle['org.header.guides.curator']}"/></a></li>
+                                <li><a class="uard-guides__link" href="#{request.contextPath}/researcher-guide/" target="_blank" rel="noopener" hreflang="uk"><span class="uard-guides__icon" aria-hidden="true"><i class="glyphicon glyphicon-education"></i></span><span class="uard-guides__label"><h:outputText value="#{bundle['org.header.guides.researcher']}"/></span></a></li>
+                                <li><a class="uard-guides__link" href="#{request.contextPath}/curator-guide/" target="_blank" rel="noopener" hreflang="uk"><span class="uard-guides__icon" aria-hidden="true"><i class="glyphicon glyphicon-check"></i></span><span class="uard-guides__label"><h:outputText value="#{bundle['org.header.guides.curator']}"/></span></a></li>
                                 <li role="separator" class="divider"></li>
-                                <li class="dropdown-header"><h:outputText value="#{bundle['org.header.guides.pdf']}"/></li>
-                                <li><a href="#{request.contextPath}/resources/docs/uard/orcid-registration.pdf" target="_blank" rel="noopener" hreflang="uk"><h:outputText value="#{bundle['org.header.guides.orcidPdf']}"/></a></li>
-                                <li><a href="#{request.contextPath}/resources/docs/uard/dataset-creation-publication.pdf" target="_blank" rel="noopener" hreflang="uk"><h:outputText value="#{bundle['org.header.guides.datasetPdf']}"/></a></li>
-                                <li><a href="#{request.contextPath}/resources/docs/uard/dataset-additional-metadata.pdf" target="_blank" rel="noopener" hreflang="uk"><h:outputText value="#{bundle['org.header.guides.metadataPdf']}"/></a></li>
+                                <li><a class="uard-guides__link" href="#{request.contextPath}/resources/docs/uard/orcid-registration.pdf" target="_blank" rel="noopener" hreflang="uk"><span class="uard-guides__icon" aria-hidden="true"><i class="icon-document"></i></span><span class="uard-guides__label"><h:outputText value="#{bundle['org.header.guides.orcidPdf']}"/></span><span class="uard-guides__format">PDF</span></a></li>
+                                <li><a class="uard-guides__link" href="#{request.contextPath}/resources/docs/uard/dataset-creation-publication.pdf" target="_blank" rel="noopener" hreflang="uk"><span class="uard-guides__icon" aria-hidden="true"><i class="icon-document"></i></span><span class="uard-guides__label"><h:outputText value="#{bundle['org.header.guides.datasetPdf']}"/></span><span class="uard-guides__format">PDF</span></a></li>
+                                <li><a class="uard-guides__link" href="#{request.contextPath}/resources/docs/uard/dataset-additional-metadata.pdf" target="_blank" rel="noopener" hreflang="uk"><span class="uard-guides__icon" aria-hidden="true"><i class="icon-document"></i></span><span class="uard-guides__label"><h:outputText value="#{bundle['org.header.guides.metadataPdf']}"/></span><span class="uard-guides__format">PDF</span></a></li>
                                 <li role="separator" class="divider"></li>
-                                <li class="dropdown-header"><h:outputText value="#{bundle['org.header.guides.reference']}"/></li>
-                                <li><a href="#{request.contextPath}/resources/docs/uard/fair-data-management.pdf" target="_blank" rel="noopener" hreflang="uk"><h:outputText value="#{bundle['org.header.guides.fairPdf']}"/></a></li>
-                                <li><a href="#{request.contextPath}/curator-guide/uard-curator-role.pdf" target="_blank" rel="noopener" hreflang="uk"><h:outputText value="#{bundle['org.header.guides.curatorRole']}"/></a></li>
+                                <li><a class="uard-guides__link" href="#{request.contextPath}/resources/docs/uard/fair-data-management.pdf" target="_blank" rel="noopener" hreflang="uk"><span class="uard-guides__icon" aria-hidden="true"><i class="glyphicon glyphicon-leaf"></i></span><span class="uard-guides__label"><h:outputText value="#{bundle['org.header.guides.fairPdf']}"/></span><span class="uard-guides__format">PDF</span></a></li>
+                                <li><a class="uard-guides__link" href="#{request.contextPath}/curator-guide/uard-curator-role.pdf" target="_blank" rel="noopener" hreflang="uk"><span class="uard-guides__icon" aria-hidden="true"><i class="icon-document"></i></span><span class="uard-guides__label"><h:outputText value="#{bundle['org.header.guides.curatorRole']}"/></span><span class="uard-guides__format">PDF</span></a></li>
                                 <li>
-                                    <a href="#{uardApiUi.launchRestricted ? '/guide/' : settingsWrapper.get(':NavbarGuidesUrl', settingsWrapper.guidesBaseUrl.concat('/').concat(settingsWrapper.guidesVersion).concat('/user'))}" target="_blank" rel="noopener">
-                                        <h:outputText value="#{bundle['org.header.guides.written']}"/>
+                                    <a class="uard-guides__link" href="#{uardApiUi.launchRestricted ? '/guide/' : settingsWrapper.get(':NavbarGuidesUrl', settingsWrapper.guidesBaseUrl.concat('/').concat(settingsWrapper.guidesVersion).concat('/user'))}" target="_blank" rel="noopener"><span class="uard-guides__icon" aria-hidden="true"><i class="glyphicon glyphicon-book"></i></span>
+                                        <span class="uard-guides__label"><h:outputText value="#{bundle['org.header.guides.written']}"/></span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="#{request.contextPath}/video-guides.xhtml" target="_blank" rel="noopener">
-                                        <h:outputText value="#{bundle['org.header.guides.videos']}"/>
+                                    <a class="uard-guides__link" href="#{request.contextPath}/video-guides.xhtml" target="_blank" rel="noopener"><span class="uard-guides__icon" aria-hidden="true"><i class="glyphicon glyphicon-facetime-video"></i></span>
+                                        <span class="uard-guides__label"><h:outputText value="#{bundle['org.header.guides.videos']}"/></span>
                                     </a>
                                 </li>
                             </ul>

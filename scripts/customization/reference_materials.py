@@ -43,12 +43,13 @@ def update_header(text):
  inner='\n'+'\n'.join('                                '+entry for entry in entries)+'\n                            '
  text=text[:match.start()]+match[1]+inner+match[3]+text[match.end():]
  text=text.replace("#{bundle['header.guides.user']}","#{bundle['org.header.guides.help']}")
- style='<h:outputStylesheet library="css" name="uard/reference-menu.css"/>'
- if style not in text:
+ style='<link rel="stylesheet" href="#{request.contextPath}/resources/css/uard/reference-menu.css" />'
+ text=text.replace('<h:outputStylesheet library="css" name="uard/reference-menu.css"/>',style)
+ if '/resources/css/uard/reference-menu.css' not in text:
   anchor='<o:resourceInclude path="/CustomizationFilesServlet?customFileType=header"'
   assert text.count(anchor)==1
   text=text.replace(anchor,style+'\n    '+anchor,1)
- return text
+ return decorate_menu(text)
 
 def finish_guide(text):
  text=re.sub(r'<div class="eyebrow">[^<]*(?:Прототип|ПРОТОТИП)[^<]*</div>','',text)
@@ -75,3 +76,35 @@ def update_footer(text):
  if old in text:assert text.count(old)==1;return text.replace(old,new,1)
  assert new in text
  return text
+
+
+MENU_ICONS={
+ 'researcher':'glyphicon glyphicon-education',
+ 'curator':'glyphicon glyphicon-check',
+ 'orcidPdf':'icon-document','datasetPdf':'icon-document',
+ 'metadataPdf':'icon-document','fairPdf':'glyphicon glyphicon-leaf',
+ 'curatorRole':'icon-document','written':'glyphicon glyphicon-book',
+ 'videos':'glyphicon glyphicon-facetime-video',
+}
+
+def decorate_menu(text):
+ pattern=r'(<ul class="dropdown-menu" aria-labelledby="uard-guides-menu">)(.*?)(</ul>)'
+ match=re.search(pattern,text,re.S);assert match
+ body=re.sub(r'<li class="dropdown-header">.*?</li>\s*','',match[2],flags=re.S)
+ seen=[]
+ def decorate(item):
+  markup=item[0]
+  label=re.search(r'<h:outputText\b[^>]*org\.header\.guides\.(\w+)[^>]*/>',markup)
+  if label is None:return markup
+  key=label[1];assert key in MENU_ICONS,key;seen.append(key)
+  if 'uard-guides__icon' in markup:return markup
+  icon='<span class="uard-guides__icon" aria-hidden="true"><i class="'+MENU_ICONS[key]+'"></i></span>'
+  markup=markup.replace('<a ','<a class="uard-guides__link" ',1)
+  markup=re.sub(r'(<a\b[^>]*>)',lambda m:m[1]+icon,markup,count=1)
+  markup=markup.replace(label[0],'<span class="uard-guides__label">'+label[0]+'</span>',1)
+  href=re.search(r'href="([^"]*)"',markup);assert href
+  if href[1].endswith('.pdf'):markup=markup.replace('</a>','<span class="uard-guides__format">PDF</span></a>',1)
+  return markup
+ body=re.sub(r'<li>.*?</li>',decorate,body,flags=re.S)
+ assert sorted(seen)==sorted(MENU_ICONS),seen
+ return text[:match.start()]+match[1]+body+match[3]+text[match.end():]
