@@ -5,7 +5,7 @@
     <ui:param name="showDataverseHeader" value="#{false}" />
     <ui:define name="meta_header">
         <meta name="description" content="#{dataverseSession.localeCode eq 'en' ? 'UaRD researcher and curator instructions, printable checklists, reference documentation and video guides.' : 'Інструкції дослідника й куратора UaRD, пам’ятки для друку, довідник і відеоінструкції.'}" />
-        <link rel="stylesheet" href="#{request.contextPath}/resources/css/uard/documents.css?v=4792e08b7803" />
+        <link rel="stylesheet" href="#{request.contextPath}/resources/css/uard/documents.css?v=15ceeadd47e1" />
     </ui:define>
     <ui:define name="body">
         <ui:include src="#{dataverseSession.localeCode eq 'en' ? '/uard/content/documents.en.xhtml' : '/uard/content/documents.uk.xhtml'}" />

@@ -135,7 +135,7 @@
 .uard-documents h2.uard-documents__shared-title { margin: 32px 0 16px; font-size: 22px; }
 .uard-documents__shared {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
 }
 .uard-documents__reference {

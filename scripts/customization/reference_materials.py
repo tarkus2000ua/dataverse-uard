@@ -6,11 +6,13 @@ LABELS={
  'en':{
   'workflows':'Interactive instructions','pdf':'PDF instructions','reference':'Reference materials',
   'orcidPdf':'ORCID registration','datasetPdf':'Creating and publishing a dataset',
+  'recommendationsShort':'Methodological recommendations: abridged version',
   'metadataPdf':'Additional metadata fields','fairPdf':'Research data management and FAIR',
  },
  'uk':{
   'workflows':'Інтерактивні інструкції','pdf':'Інструкції у PDF','reference':'Довідкові матеріали',
   'orcidPdf':'Реєстрація через ORCID','datasetPdf':'Створення та публікація набору даних',
+  'recommendationsShort':'Методичні рекомендації: скорочена версія',
   'metadataPdf':'Допоміжні поля метаданих','fairPdf':'Управління даними: рекомендації FAIR',
  }
 }
@@ -39,7 +41,7 @@ def update_header(text):
  def item(path,key,uk=True):
   return '<li><a href="#{request.contextPath}'+path+'" target="_blank" rel="noopener"'+(' hreflang="uk"' if uk else '')+'><h:outputText value="#{bundle[\'org.header.guides.'+key+'\']}"/></a></li>'
  def heading(key):return '<li class="dropdown-header"><h:outputText value="#{bundle[\'org.header.guides.'+key+'\']}"/></li>'
- entries=[heading('workflows'),item('/researcher-guide/','researcher'),item('/curator-guide/','curator'),'<li role="separator" class="divider"></li>',heading('pdf'),item(PDF_ROOT+'orcid-registration.pdf','orcidPdf'),item(PDF_ROOT+'dataset-creation-publication.pdf','datasetPdf'),item(PDF_ROOT+'dataset-additional-metadata.pdf','metadataPdf'),'<li role="separator" class="divider"></li>',heading('reference'),item(PDF_ROOT+'fair-data-management.pdf','fairPdf'),item('/curator-guide/uard-curator-role.pdf','curatorRole'),written[0],videos[0]]
+ entries=[heading('workflows'),item('/researcher-guide/','researcher'),item('/curator-guide/','curator'),'<li role="separator" class="divider"></li>',heading('pdf'),item(PDF_ROOT+'orcid-registration.pdf','orcidPdf'),item(PDF_ROOT+'dataset-creation-publication.pdf','datasetPdf'),item(PDF_ROOT+'dataset-additional-metadata.pdf','metadataPdf'),'<li role="separator" class="divider"></li>',heading('reference'),item(PDF_ROOT+'methodological-recommendations-short.pdf','recommendationsShort'),item(PDF_ROOT+'fair-data-management.pdf','fairPdf'),item('/curator-guide/uard-curator-role.pdf','curatorRole'),written[0],videos[0]]
  inner='\n'+'\n'.join('                                '+entry for entry in entries)+'\n                            '
  text=text[:match.start()]+match[1]+inner+match[3]+text[match.end():]
  text=text.replace("#{bundle['header.guides.user']}","#{bundle['org.header.guides.help']}")
@@ -82,6 +84,7 @@ MENU_ICONS={
  'researcher':'glyphicon glyphicon-education',
  'curator':'glyphicon glyphicon-check',
  'orcidPdf':'icon-document','datasetPdf':'icon-document',
+ 'recommendationsShort':'icon-document',
  'metadataPdf':'icon-document','fairPdf':'glyphicon glyphicon-leaf',
  'curatorRole':'icon-document','written':'glyphicon glyphicon-book',
  'videos':'glyphicon glyphicon-facetime-video',

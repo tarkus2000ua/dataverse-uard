@@ -42,5 +42,9 @@
   {
     "source": "customization/reference-materials/pdf/fair-data-management.pdf",
     "destination": "resources/docs/uard/fair-data-management.pdf"
+  },
+  {
+    "source": "customization/reference-materials/pdf/methodological-recommendations-short.pdf",
+    "destination": "resources/docs/uard/methodological-recommendations-short.pdf"
   }
 ]

@@ -4,6 +4,18 @@ This file records intentional changes to Dataverse 6.12 source and their upgrade
 review points. Branding HTML/CSS, translations and assets under `customization/`
 are maintained separately.
 
+## Abridged methodological recommendations (2026-12-16)
+
+The native Help dropdown gains one Ukrainian PDF destination, using the scoped
+`org.header.guides.recommendationsShort` label in the packaged English fallback
+and external EN/UA bundles. Both catalog locales add a matching reference tile;
+the shared grid now uses two columns for four resources, retaining mobile stacking.
+The original 39-page PDF is tracked in the canonical asset map/provenance manifest
+and generated into `/resources/docs/uard/methodological-recommendations-short.pdf`.
+Preserve this anchor, label, catalog tile and public asset on upgrades. Existing
+FAIR recommendations remain available. No JSF action/permission/locale binding changed.
+This addition is installed locally only; UaRD2 publication is explicitly deferred.
+
 ## Compact native Help and guide theme (2026-12-15)
 
 `dataverse_header.xhtml` decorates the nine existing Help destinations with native

@@ -180,3 +180,26 @@ application files were preserved. HTTP checks confirmed new labels, 35-page meta
 and both PDF hashes. Refreshed manual/automated production archives dated 16 December
 contain the same update, with a manifest content_update overlay on base c5793285bf.
 Production installation remains an administrator action. No new commit/push requested.
+
+
+## Abridged methodological recommendations (2026-12-16)
+
+Added **Методичні рекомендації: скорочена версія** / **Methodological
+recommendations: abridged version** to native Help and the shared reference cards
+in both catalog locales. The separate full FAIR recommendations remain unchanged.
+The new original PDF has 39 pages, SHA-256
+`1fcb4ff74e30952c17ec740798df18d59defed4b0e1cd21bbc582dd9b650eacc`.
+Original input: `Методичні рекомендації НРДД_ скорочена версія 1.0.pdf`.
+Public URL: `/resources/docs/uard/methodological-recommendations-short.pdf`.
+The supplied PDF is copied without content edits; its filename/version is retained
+in provenance, while the link label omits a version number. Four shared cards use
+a two-column grid on desktop and one column on mobile. The catalog now has 13
+material destinations; Help has ten links, six PDF badges and the same two dividers.
+
+Canonical implementation remains on `codex/interactive-guide-menu`; local preview
+uses a narrow exploded-WAR update plus mounted bundle additions, followed by
+`./scripts/dev/dev-deploy-frd.sh`. Backups are retained in the chat artifact folder
+`short-recommendations-20261216/backups`. No full build/source synchronization,
+commit, push or UaRD2/production deployment is authorized for this follow-up.
+Existing production transfer ZIPs predate this addition and must be rebuilt before
+using them to deliver this document. The earlier local-only feedback link remains.
