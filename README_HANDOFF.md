@@ -4,6 +4,18 @@ Updated 2026-11-26. Target: Dataverse 6.12. This file describes the current
 implementation and supersedes earlier dated checkpoints. It does not select a
 new task or authorize a remote application deployment.
 
+## Help/resources publication checkpoint (16 December 2026)
+
+This checkpoint supersedes the older guide-task no-push/local-only notes below.
+The user clarified **UaRD2**, authorized publication and separate commits, and
+explicitly requested push. The thematic implementation is on retained
+`codex/interactive-guide-menu`; integrate/push `custom/6.12` and keep this branch.
+UaRD2 now serves the short methodological recommendations, updated curator-role
+PDF/title, bilingual footer feedback, hidden global Add Data shortcut and cleaned
+video introductions. Preserve the main checkout's unrelated branch/index/work.
+Deployment/rollback: `/home/designer/uard-releases/help-resources-20261216.y9fbFl`; full verification and WAR hash are in
+`docs/reference-materials.md`. Main production was not modified.
+
 ## Licensing task checkpoint (2026-11-26)
 
 The licensing implementation belongs to the maintained `custom/6.12` baseline.

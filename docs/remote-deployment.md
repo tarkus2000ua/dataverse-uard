@@ -1023,3 +1023,52 @@ To roll back, stop the same service, restore all five files from
 `before-changes.tar` to their recorded paths with the ownership and modes in
 `before.json`, then start the service and repeat the version/media checks.
 No database, settings, menu, bundle or stylesheet restore is required.
+
+
+## Help/resources publication on UaRD2 (16 December 2026)
+
+The user confirmed UaRD2 as the target and authorized deployment plus separate
+commits and push, superseding the earlier local-only restriction. Main production
+`uard.dntb.gov.ua` was not modified. The retained implementation branch is
+`codex/interactive-guide-menu`; integrate it into `custom/6.12` without deleting it.
+
+Thematic commits: `37d8d74b6d` (35-page curator role document/title), `47b6538af2`
+(feedback form below footer support), `0ad60862fc` (39-page abridged recommendations
+and 2x2 reference cards), `ae8b0ad044` (manual/automated administrator transports),
+`b3706c523c` (hidden global Add Data shortcut), `2a43cdd08d` (removed AI narration
+intro note). Existing baseline video work was merged without rewriting history.
+The new menu label is also maintained by `reference_materials.py`; transport
+inventory checks now support both the original and expanded document sets.
+
+Deployment/rollback directory: `/home/designer/uard-releases/help-resources-20261216.y9fbFl`.
+The reviewed plan changes 12 application/bundle/footer files. An audit compared
+2,146 files across the app, language directory, guide aliases and footer: all
+unrelated bytes and original ownership/modes were retained. The curator role PDF
+already matched the new 35-page original on UaRD2, so was verified rather than
+rewritten. All four videos and their existing narration/locale selection remain.
+Payara restarted successfully and reports Dataverse 6.12. A CRLF in the activation
+helper caused its final service-status command to fail; the service was immediately
+confirmed active and the retained helper was normalized to LF before delivery.
+Maintained server-based WAR: `dataverse-help-resources-after.war`, SHA-256
+`e4adb5e9a0b358eba774344fa250189b9acd13fdce963e11c29b9f1738f30a70`.
+
+Checks: origin HTTP 200 for all 13 catalog destinations; ten Help links; original
+SHA-256 for the new 39-page PDF and both curator-role URLs; feedback link present;
+global Add Data shortcut hidden; narration sentence absent; all four original MP4
+URLs respond with HTTP 206/video/mp4 to byte-range requests. Native browser checks
+on public HTTPS covered the catalog, compact Help menu, UK -> EN -> UK, footer and
+video introduction. A direct Python request from the workstation received a 403;
+public browser verification succeeded and origin checks ran on the server. No
+Cloudflare setting or browser security protection was changed.
+
+Both the historical 16-resource and current 17-resource administrator transports
+pass their isolated install/preservation/rollback/failure-recovery checks; the new
+manual archive has 17 copyable files, seven fragments and no installation scripts.
+These transports carry the instructions/catalog scope; this later global-menu,
+video-intro and feedback follow-up is recorded by this targeted UaRD2 release.
+No production installation is implied by preparing those archives.
+
+Rollback: stop `payara_domain1.service`, run `sudo python3 /home/designer/uard-releases/help-resources-20261216.y9fbFl/deploy.py rollback`,
+then start the same service. The helper restores only planned originals/removes
+its one added PDF after checking installed hashes. Keep the release originals,
+plan, audit, origin verification JSON and maintained WAR together.

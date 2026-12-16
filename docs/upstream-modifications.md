@@ -18,7 +18,8 @@ Maintained video source fragments already omit it; local runtime fragments inclu
 a fourth video that is preserved by removing only the one paragraph per locale.
 When updating another existing deployment, remove only `uard-video-guides__meta`
 with the narration sentence, retaining all its videos and other intro text.
-This follow-up is local-only; no UaRD2/production publication, commit or push.
+This follow-up is deployed on UaRD2 at the subsequent explicit user request;
+see the 16 December help/resources release record in docs/reference-materials.md.
 
 ## Abridged methodological recommendations (2026-12-16)
 
@@ -30,7 +31,8 @@ The original 39-page PDF is tracked in the canonical asset map/provenance manife
 and generated into `/resources/docs/uard/methodological-recommendations-short.pdf`.
 Preserve this anchor, label, catalog tile and public asset on upgrades. Existing
 FAIR recommendations remain available. No JSF action/permission/locale binding changed.
-This addition is installed locally only; UaRD2 publication is explicitly deferred.
+This addition is also deployed on UaRD2; see the 16 December help/resources
+publication record in docs/reference-materials.md.
 
 ## Compact native Help and guide theme (2026-12-15)
 
