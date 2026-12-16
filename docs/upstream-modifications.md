@@ -4,6 +4,22 @@ This file records intentional changes to Dataverse 6.12 source and their upgrade
 review points. Branding HTML/CSS, translations and assets under `customization/`
 are maintained separately.
 
+## Hidden global Add Data shortcut and video intro cleanup (2026-12-16)
+
+The root-level Add Data dropdown in `dataverse_header.xhtml` adds Bootstrap's
+existing `hidden` utility class. Its original permission checks, JSF actions and
+creation links are preserved; collection-page creation controls are unchanged.
+This hides the global shortcut on desktop/mobile and removes it from keyboard and
+accessibility navigation, using the already loaded Bootstrap CSS. Preserve the
+class on upgrades if the global shortcut should remain hidden.
+
+The local runtime's UK/EN video intro no longer shows the AI narration note.
+Maintained video source fragments already omit it; local runtime fragments include
+a fourth video that is preserved by removing only the one paragraph per locale.
+When updating another existing deployment, remove only `uard-video-guides__meta`
+with the narration sentence, retaining all its videos and other intro text.
+This follow-up is local-only; no UaRD2/production publication, commit or push.
+
 ## Abridged methodological recommendations (2026-12-16)
 
 The native Help dropdown gains one Ukrainian PDF destination, using the scoped
