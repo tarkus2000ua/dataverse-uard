@@ -166,6 +166,59 @@ PDF badges, two dividers, no visible group headings, UK/EN labels and no page ov
 in compact navigation. Interactive guide content, code and printable PDFs are preserved.
 
 
+## Production transfer package (15 December 2026)
+
+The production transport is built from committed content at `c5793285bf`, without
+using a whole UaRD2 WAR. It contains 16 public application resources and a Python
+3.9+ administrator tool. The tool prepares a private reviewable plan/diff, patches
+the native header, two PrettyFaces routes, scoped EN/UK/UA labels and the existing
+Documents footer marker, and optionally mirrors the two guide aliases. Existing
+production-only links, permissions, application code and labels are preserved.
+The original five PDFs retain their supplied hashes.
+
+Production was inspected read-only: it already has `uard-guides-menu` with written
+and video guides, a working `/guide/`, four video players, a pending Documents footer,
+and `/institution-registration-email.xhtml`. The transport retains those existing
+guide/video assets and the production registration route; the operator supplies
+actual Payara, bundle, footer and optional alias paths in `config.prod.json`.
+The admin instructions explain service/cache reload, verification, persistence in
+the production WAR source and guarded rollback. No production deployment was run.
+
+Build from the repository (no third-party Python dependency):
+
+```bash
+python3 scripts/deploy/build-instructions-package.py --ref c5793285bf \
+  --output-dir /private/output/directory
+python3 scripts/deploy/test-instructions-package.py \
+  --package /private/output/directory/uard-instructions-production-2026-12-15 \
+  --report /private/output/test-results.json
+```
+
+Maintained sources: `scripts/deploy/instructions-package/` plus the builder and
+integration driver. A ZIP, archive SHA-256, internal `SHA256SUMS`, `FILES.tsv`, PDF
+provenance, administrator README and test report are generated together. Tests use
+an isolated Linux filesystem and the production-like email-only header/footer at
+`e04336f7ff`; they cover read-only preparation, merge preservation, owners/modes,
+aliases, WAR creation, full rollback, stale preimages and injected write failure.
+They do not alter the running local, UaRD2 or production applications.
+
+
+## Manual production transfer variant
+
+The administrator requested manual file copying/editing without Python on the
+server. A separate ZIP now contains the same 16 verified application resources in
+`01-copy-to-application/`, seven copy/paste merge fragments in `02-edit-existing/`,
+and a Ukrainian manual-install README, file list, PDF provenance and checksums.
+It contains no Python, shell or other installation executables. Existing production
+header/footer/bundles/configuration remain the base for the documented local edits.
+The manual menu fragment retains the configured written-guide expression and was
+assembled into the production-like header for XML/action-binding checks. Fragment
+translations contain the ten actually used Help labels. The installer version of
+the earlier archive remains separate; do not mix its instructions with this variant.
+Maintained builder: `scripts/deploy/build-instructions-manual-package.py`;
+manual README: `scripts/deploy/instructions-package/README-MANUAL.md`.
+
+
 ## Curator role document update (16 December 2026)
 
 The visible title is now **Роль куратора даних / Data curator role** in Help,

@@ -395,6 +395,30 @@ do not push or merge. The main shared checkout and its unrelated index/working f
 were verified unchanged from this task's start.
 
 
+## Production instructions transport prepared (15 December 2026)
+
+A self-contained production package is prepared from reference content `c5793285bf`.
+It has 16 public files, administrator instructions, original PDF provenance,
+checksums and a plan/apply/verify/rollback helper preserving the production menu,
+footer, translations and email-only institution route. Existing production written
+and four-video guides were verified read-only and are retained. Installer tests
+passed on isolated production-like fixtures, including failure recovery and file
+metadata preservation. See `docs/reference-materials.md` and
+`scripts/deploy/instructions-package/README.md`. Production installation is for the
+administrator; no production files or settings were changed. Package preparation
+sources remain reviewable on the retained feature branch; no new commit/push requested.
+
+
+## Manual instructions transport
+
+A separate manual archive is prepared at the user's request: 16 files to copy,
+seven exact fragments for the existing header/routes/bundles/footer, a Ukrainian
+README, provenance and SHA-256. There are no installer scripts inside it. Use the
+manual README for this variant; the earlier automated package is unchanged.
+Production-like XML, native action bindings, written-guide expression, translation
+keys and payload equality were checked. No running installation was modified.
+
+
 ## Curator role document update (16 December 2026)
 
 The visible title is now **Роль куратора даних / Data curator role** in Help,

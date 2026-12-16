@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "checks": [
+    "Package and Python 3.9 syntax checks passed",
+    "Payload XML, production-neutral links and original PDF hashes passed",
+    "Plan is read-only; ADD/REPLACE/merge/alias inventory generated",
+    "Apply preserves production-only code, email registration, routes, labels and file metadata; aliases match",
+    "Updated production-based WAR builds and passes CRC/content checks",
+    "Rollback restores every original file and removes only additions",
+    "A stale preimage stops the whole installation before any target write",
+    "Injected write failure automatically restores all targets; recovery rollback remains valid",
+    "An unsupported header stops preparation without mutation"
+  ]
+}

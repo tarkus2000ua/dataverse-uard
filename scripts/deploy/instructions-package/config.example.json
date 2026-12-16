@@ -1,0 +1,7 @@
+{
+  "dataverse_version": "6.12",
+  "app_dir": "/usr/local/payara7/glassfish/domains/domain1/applications/dataverse",
+  "language_dir": "/dv/langBundles",
+  "footer_file": "/dv/design/custom-footer.html",
+  "alias_dirs": {}
+}
