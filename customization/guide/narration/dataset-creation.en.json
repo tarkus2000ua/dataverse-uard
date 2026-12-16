@@ -1,0 +1,95 @@
+{
+  "language": "en",
+  "model": "gpt-4o-mini-tts",
+  "voice": "marin",
+  "speed": 0.8,
+  "synthetic_voice": true,
+  "instructions": "Read only the supplied English narration in a calm adult female instructional voice. Use clear, natural, neutral English pronunciation, a comfortable low-to-middle register and a narrow pitch range. Maintain the same pitch baseline, loudness and steady, unhurried speaking rate throughout the recording, including at paragraph boundaries. Aim for about 110 to 120 words per minute. Use gentle articulation and restrained, smooth sentence endings. Do not rush at the end of sentences. Avoid sing-song intonation, promotional delivery, dramatic emphasis, whispering and abrupt pitch rises. Separate paragraphs with a distinct quiet pause of about one second while retaining the same voice and cadence. Pronounce ORCID as one word, OR-kid. Read the text exactly as written, with no introductions, commentary, headings or background sounds.",
+  "source_guide": "customization/guide/dataset-management.html#submit-for-review",
+  "source_guides": [
+    "customization/guide/dataset-management.html#adding-a-new-dataset",
+    "customization/guide/dataset-management.html#submit-for-review"
+  ],
+  "source_recording": "C:/Users/AndriiMoskalenko/Downloads/4. Публікація набору даних в колекції ЗВО (3 хв.).mp4",
+  "video": "src/main/webapp/resources/videos/uard/dataset-creation.mp4",
+  "crop": "1056:594:112:110",
+  "cues": [
+    {
+      "start": 0.2,
+      "end": 5.8,
+      "text": "After signing in, open your institution’s collection."
+    },
+    {
+      "start": 6.2,
+      "end": 13.5,
+      "text": "Click Add Data and choose New Dataset."
+    },
+    {
+      "start": 14,
+      "end": 25,
+      "text": "Check the parent collection, enter a dataset title, and check the author’s details."
+    },
+    {
+      "start": 25.5,
+      "end": 39.5,
+      "text": "Check the contact email address. In Description, briefly explain what the data contains and its purpose."
+    },
+    {
+      "start": 40,
+      "end": 49.8,
+      "text": "In Subject, select the categories that describe your research."
+    },
+    {
+      "start": 50.3,
+      "end": 60.8,
+      "text": "Complete the required Cluster field. You can select several values that match the research."
+    },
+    {
+      "start": 61.2,
+      "end": 70.5,
+      "text": "Select the appropriate Fields of Knowledge. Check every field marked with an asterisk."
+    },
+    {
+      "start": 71,
+      "end": 86,
+      "text": "Click Select Files to Add. Find and select the materials on your computer."
+    },
+    {
+      "start": 89,
+      "end": 108,
+      "text": "Wait for the upload to finish. Check the file list and names, and add descriptions where needed."
+    },
+    {
+      "start": 112,
+      "end": 122,
+      "text": "Click Save Dataset. The page for your new draft will open."
+    },
+    {
+      "start": 124,
+      "end": 134,
+      "text": "To send the materials to a curator, click Submit for Review and confirm your action."
+    },
+    {
+      "start": 140,
+      "end": 150.5,
+      "text": "An email confirms that the dataset was created and provides a link to its page."
+    },
+    {
+      "start": 151,
+      "end": 159.5,
+      "text": "The In Review status means the dataset has been sent to the curator."
+    },
+    {
+      "start": 160,
+      "end": 175,
+      "text": "You can also find messages under Notifications in your profile menu. Follow the link to open the relevant dataset."
+    },
+    {
+      "start": 176,
+      "end": 185.3,
+      "text": "After review, the curator can publish the dataset or return it for changes."
+    }
+  ],
+  "video_frame_count": 5562,
+  "video_frame_rate": 30
+}

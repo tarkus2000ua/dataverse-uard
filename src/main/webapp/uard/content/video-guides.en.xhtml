@@ -5,7 +5,8 @@
     <div class="uard-about__hero">
         <div class="uard-about__inner">
             <h1 id="video-guides-title">Video guides</h1>
-            <p class="uard-video-guides__intro">Short videos to help you get started with UaRD: create an account, update your details and confirm your email address.</p>
+            <p class="uard-video-guides__intro">Short videos to help you get started with UaRD: create an account, update your details, confirm your email address and create a dataset.</p>
+            <p class="uard-video-guides__meta">AI-generated narration.</p>
         </div>
     </div>
     <div class="uard-about__inner uard-about__layout">
@@ -32,6 +33,14 @@
             <ui:param name="videoDescription" value="How to confirm the email address associated with your account." />
             <ui:param name="videoDuration" value="0:53" />
             <ui:param name="videoDurationIso" value="PT53S" />
+        </ui:include>
+        <ui:include src="/uard/components/video-guide.xhtml">
+            <ui:param name="videoSlug" value="dataset-creation" />
+            <ui:param name="videoNumber" value="04" />
+            <ui:param name="videoTitle" value="Publish a dataset in a university collection" />
+            <ui:param name="videoDescription" value="Create a dataset in your institution’s collection, upload files and submit the materials to a curator for review before publication." />
+            <ui:param name="videoDuration" value="3:05" />
+            <ui:param name="videoDurationIso" value="PT3M5S" />
         </ui:include>
         <p class="uard-about__back"><a href="#{request.contextPath}/">&#8592; #{bundle['org.videoGuides.backHome']}</a></p>
     </div>
