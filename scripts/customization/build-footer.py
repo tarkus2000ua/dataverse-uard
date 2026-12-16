@@ -42,9 +42,10 @@ def build():
             if not isinstance(url, str) or not (url.startswith("/") and not url.startswith("//") or urlsplit(url).scheme == "https"):
                 raise ValueError(f"Invalid footer URL: {key}")
             language_attribute = f' hreflang="{language}"' if language else ""
-            node = f'<a href="{html.escape(url, quote=True)}"{language_attribute}{attribute}>{html.escape(label)}</a>'
+            external_attribute = ' target="_blank" rel="noopener"' if urlsplit(url).scheme == "https" else ""
+            node = f'<a href="{html.escape(url, quote=True)}"{language_attribute}{attribute}{external_attribute}>{html.escape(label)}</a>'
         return f"<li>{node}</li>"
-    for group, keys in {"repository": ["about", "policies", "documents", "institutions"], "support": ["statistics"], "ecosystem": ["eosc", "openaire", "re3data", "fair"], "operator": ["contacts", "aboutOperator"]}.items():
+    for group, keys in {"repository": ["about", "policies", "documents", "institutions"], "support": ["feedback", "statistics"], "ecosystem": ["eosc", "openaire", "re3data", "fair"], "operator": ["contacts", "aboutOperator"]}.items():
         text = text.replace("{{" + group + "Items}}", "\n".join(item(key) for key in keys))
     text = re.sub(r"\{\{([a-zA-Z]+)\}\}", lambda m: html.escape(translations["uk"][m[1]]) if m[1] in translations["uk"] else m[0], text)
     logo = versioned_url(IMAGES / "uard-logo.png")
