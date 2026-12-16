@@ -230,3 +230,13 @@ During the November 19 check, Cloudflare cached the earlier files for up to four
 hours. The November 22 narration deployment confirmed that the public URLs now
 serve the replacements. See the
 [cropped-media deployment record](remote-deployment.md#cropped-video-replacement-on-uard2-2026-11-19).
+
+
+## Intro note removed (16 December 2026)
+
+The UK and EN introductions omit the AI narration sentence at the user's request.
+Only the `uard-video-guides__meta` paragraph is removed. All four videos, native
+locale selection, their narration tracks and controls remain unchanged. This is
+separate from hiding the global Add Data navigation shortcut. Local preview and
+UaRD2 use the same paragraph removal; the latter is covered by the help/resources
+release recorded in `docs/reference-materials.md`.
