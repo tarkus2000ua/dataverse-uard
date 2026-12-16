@@ -194,3 +194,19 @@ The theme does not change the existing responsive breakpoints or print styles.
 Source content/script checks and the resource/footer build checks passed. The
 follow-up is committed separately from the catalog on the retained task branch,
 without push or merge.
+
+
+## Curator role document update (16 December 2026)
+
+The visible title is now **Роль куратора даних / Data curator role** in Help,
+the catalog and the standalone curator guide. The newly supplied PDF contains
+35 pages, SHA-256 `ba785ec90401bc7725f116079f7eab9fab7c29d5096df9da2400f38bff205648`.
+Both canonical and legacy URLs serve the unchanged supplied bytes. Original input
+name, page count and hash are recorded in the PDF provenance manifest. Local
+targeted FRD and UaRD2 deployment completed; native bundles/cache were reloaded.
+UaRD2 backup and audit: `/home/designer/uard-releases/curator-role-20261216.INjixo/`.
+Exactly 8 local / 11 remote task files changed; original ownership/modes and other
+application files were preserved. HTTP checks confirmed new labels, 35-page metadata
+and both PDF hashes. Refreshed manual/automated production archives dated 16 December
+contain the same update, with a manifest content_update overlay on base c5793285bf.
+Production installation remains an administrator action. No new commit/push requested.

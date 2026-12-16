@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse
 
 FILENAME = 'uard-curator-role.pdf'
-MARKUP = '''<aside class="note" id="curator-role-document" aria-label="Документ про роль куратора" style="margin:0 0 24px"><a href="uard-curator-role.pdf" target="_blank" rel="noopener" hreflang="uk"><strong>Роль та обов’язки куратора</strong></a><span class="muted">PDF · 31 с.</span></aside>'''
+MARKUP = '''<aside class="note" id="curator-role-document" aria-label="Документ про роль куратора" style="margin:0 0 24px"><a href="uard-curator-role.pdf" target="_blank" rel="noopener" hreflang="uk"><strong>Роль куратора даних</strong></a><span class="muted">PDF · 35 с.</span></aside>'''
 
 def add_document_link(page):
     if 'id="curator-role-document"' in page:
